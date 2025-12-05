@@ -20,7 +20,8 @@ export default function PdfLoadingModal() {
                 </div>
             }
             open={showLoadingModal}
-            closable={false}
+            onCancel={() => PdfLoadingModel.setShowLoadingModal(false)}
+            closable={true}
             footer={null}
         >
             <div className="mt-10 flex justify-center">
