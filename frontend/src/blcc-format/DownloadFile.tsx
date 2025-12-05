@@ -97,8 +97,10 @@ export const downloadPdf = Effect.gen(function* () {
         lccResourceRows: createLccResourceRows(measures),
     };
 
+    const annualAlts =
+        project.alternatives.length === 0 ? alternatives.map((alt) => alt.id ?? 0) : project.alternatives;
     const annual: Annual = {
-        alternativeNpvCashflows: project.alternatives
+        alternativeNpvCashflows: annualAlts
             .sort((a, b) => a - b)
             .map((id) => createAnnualCostTypeNpvCashflowRow(required, optionalsByTag, id, true)),
         npvCashflowComparison: [...createNpvCashflowComparisonRow(required)],
