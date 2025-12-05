@@ -15,6 +15,7 @@ export function createDefaultProject(releaseYear: number): Project {
         id: Defaults.PROJECT_ID,
         version: Version.V1,
         name: "Untitled Project",
+        imported: false,
         dollarMethod: DollarMethod.CONSTANT,
         constructionPeriod: 0,
         location: {

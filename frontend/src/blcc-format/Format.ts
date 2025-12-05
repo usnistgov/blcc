@@ -6,6 +6,7 @@ export type Project = {
     id?: number;
     version: Version;
     name?: string;
+    imported: boolean;
     description?: string;
     analyst?: string;
     analysisType?: AnalysisType;

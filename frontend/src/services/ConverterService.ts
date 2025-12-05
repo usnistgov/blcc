@@ -123,6 +123,7 @@ function parse(obj: any, releaseYear: number): ConverterResult {
             id: Defaults.PROJECT_ID,
             version: Version.V1,
             name: project.Name,
+            imported: true,
             description: project.Comment,
             analyst: project.Analyst,
             analysisType: analysisType,
