@@ -6,7 +6,7 @@ import {
     mdiFileDownload,
     mdiLoading,
     mdiPlay,
-    mdiTableArrowDown,
+    mdiTableArrowDown
 } from "@mdi/js";
 import Icon from "@mdi/react";
 import { Subscribe } from "@react-rxjs/core";
@@ -24,7 +24,7 @@ import { useNavigate } from "react-router-dom";
 import { E3ObjectService } from "services/E3ObjectService";
 import { BlccRuntime } from "util/runtime";
 import SaveAsModal, { showSaveAsModal } from "./modal/SaveAsModal";
-import PdfLoadingModal, { PdfLoadingModel } from "./modal/PdfLoadingModal";
+import PdfLoadingModal, { PdfLoadingModel, State } from "./modal/PdfLoadingModal";
 
 export default function ResultsAppBar() {
     const navigate = useNavigate();
@@ -53,7 +53,7 @@ export default function ResultsAppBar() {
                         if (noResult) {
                             ResultModel.setDownloadError(true);
                         } else {
-                            PdfLoadingModel.setShowLoadingModal(true);
+                            PdfLoadingModel.setState(State.Generating);
                             BlccRuntime.runPromise(downloadPdf);
                         }
                     }}
@@ -79,7 +79,7 @@ export default function ResultsAppBar() {
                             Effect.gen(function* () {
                                 const e3ObjectService = yield* E3ObjectService;
                                 yield* e3ObjectService.createE3Object.pipe(Effect.andThen(downloadE3Request));
-                            }),
+                            })
                         )
                     }
                 >
@@ -93,7 +93,7 @@ export default function ResultsAppBar() {
                             Effect.gen(function* () {
                                 const e3ObjectService = yield* E3ObjectService;
                                 yield* e3ObjectService.createE3Object.pipe(Effect.andThen(downloadDebugInfo));
-                            }),
+                            })
                         );
                     }}
                 >

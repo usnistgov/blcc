@@ -8,14 +8,14 @@ import type {
     ERCIPData,
     GraphSources,
     NpvCashflowComparisonSummary,
-    Summary,
+    Summary
 } from "blcc-format/ExportTypes";
 import * as ShareOfEnergyUse from "components/graphs/alternative-results/ShareOfEnergyUse";
 import * as ShareOfLcc from "components/graphs/alternative-results/ShareOfLcc";
 import * as NpvCashFlowGraph from "components/graphs/annual-results/NpvCashFlowGraph";
 import * as AlternativeCashFlowGraph from "components/graphs/annual-results/AlternativeCashFlowGraph";
 import Pdf from "components/Pdf";
-import { Effect } from "effect";
+import { Console, Effect } from "effect";
 import html2canvas from "html2canvas";
 import { DexieService } from "model/db";
 import type React from "react";
@@ -27,7 +27,7 @@ import {
     createLccResourceRows,
     createNpvCashflowComparisonRow,
     createNpvCategoryRow,
-    createResourceUsageRow,
+    createResourceUsageRow
 } from "util/ResultCalculations";
 import {
     createAlternativeNameMap,
@@ -36,9 +36,9 @@ import {
     groupOptionalByTag,
     numberFormatter,
     percentFormatter,
-    wholeNumberFormatter,
+    wholeNumberFormatter
 } from "util/Util";
-import { PdfLoadingModel } from "components/modal/PdfLoadingModal";
+import { PdfLoadingModel, State } from "components/modal/PdfLoadingModal";
 import JSZip from "jszip";
 
 /**
@@ -94,15 +94,17 @@ export const downloadPdf = Effect.gen(function* () {
         lccComparisonRows: createLccComparisonRows(measures, nameMap, baselineID),
         lccBaseline: createLccBaselineRows(measures, nameMap, baselineID),
         npvCosts: createNpvCategoryRow(measures),
-        lccResourceRows: createLccResourceRows(measures),
+        lccResourceRows: createLccResourceRows(measures)
     };
 
+    const annualAlts =
+        project.alternatives.length === 0 ? alternatives.map((alt) => alt.id ?? 0) : project.alternatives;
     const annual: Annual = {
-        alternativeNpvCashflows: project.alternatives
+        alternativeNpvCashflows: annualAlts
             .sort((a, b) => a - b)
             .map((id) => createAnnualCostTypeNpvCashflowRow(required, optionalsByTag, id, true)),
         npvCashflowComparison: [...createNpvCashflowComparisonRow(required)],
-        npvCashflowComparisonSummary: getSummaryRow(),
+        npvCashflowComparisonSummary: getSummaryRow()
     };
 
     function getSummaryRow(): NpvCashflowComparisonSummary {
@@ -117,7 +119,7 @@ export const downloadPdf = Effect.gen(function* () {
 
     const altResults: AltResults = {
         alternativeNpvByCostType: measures.map((measure) => createAlternativeNpvCostTypeTotalRow(measure)),
-        resourceUsage: measures.map((measure) => createResourceUsageRow(measure)),
+        resourceUsage: measures.map((measure) => createResourceUsageRow(measure))
     };
 
     const ercipAltId = alternatives.find((alt) => !alt.ERCIPBaseCase)?.id ?? 0;
@@ -126,34 +128,34 @@ export const downloadPdf = Effect.gen(function* () {
         required: required.find((req) => req.altId === ercipAltId) ?? required[0],
         measures: measures.find((req) => req.altId === ercipAltId) ?? measures[0],
         optionals,
-        costs,
+        costs
     };
 
     const npvCashFlowGraph: HTMLElement | null = document.getElementById(NpvCashFlowGraph.OFFSCREEN_GRAPH_ID);
     const cashFlowBySubtype: HTMLElement[] | null = Array.from(
-        document.getElementsByClassName(AlternativeCashFlowGraph.OFFSCREEN_GRAPH_CLASS),
+        document.getElementsByClassName(AlternativeCashFlowGraph.OFFSCREEN_GRAPH_CLASS)
     ) as HTMLElement[];
     const shareOfEnergyUse: HTMLElement[] | null = Array.from(
-        document.getElementsByClassName(ShareOfEnergyUse.OFFSCREEN_GRAPH_CLASS),
+        document.getElementsByClassName(ShareOfEnergyUse.OFFSCREEN_GRAPH_CLASS)
     ) as HTMLElement[];
     const shareOfLcc: HTMLElement[] | null = Array.from(
-        document.getElementsByClassName(ShareOfLcc.OFFSCREEN_GRAPH_CLASS),
+        document.getElementsByClassName(ShareOfLcc.OFFSCREEN_GRAPH_CLASS)
     ) as HTMLElement[];
 
     const graphSources: GraphSources = {
         annualCashFlows: yield* getGraphSource(npvCashFlowGraph as HTMLElement),
         cashFlowBySubtype: yield* Effect.all(
             cashFlowBySubtype.map((ele) => getGraphSource(ele)),
-            { concurrency: "unbounded" },
+            { concurrency: "unbounded" }
         ),
         shareOfEnergyUse: yield* Effect.all(
             shareOfEnergyUse.map((ele) => getGraphSource(ele)),
-            { concurrency: "unbounded" },
+            { concurrency: "unbounded" }
         ),
         shareOfLcc: yield* Effect.all(
             shareOfLcc.map((ele) => getGraphSource(ele)),
-            { concurrency: "unbounded" },
-        ),
+            { concurrency: "unbounded" }
+        )
     };
 
     const blob = yield* createPdfBlob(
@@ -166,12 +168,19 @@ export const downloadPdf = Effect.gen(function* () {
             altResults={altResults}
             ercip={ercip}
             graphSources={graphSources}
-        />,
+        />
     );
 
     download(blob, `${project.name}.pdf`, "application/pdf");
-    PdfLoadingModel.setShowLoadingModal(false);
-});
+    PdfLoadingModel.setState(State.Hidden);
+}).pipe(
+    Effect.catchAll((e) =>
+        Effect.gen(function* () {
+            yield* Console.log("Error occurred", e);
+            PdfLoadingModel.setState(State.Error);
+        })
+    )
+);
 
 const getGraphSource = (graph: HTMLElement) =>
     Effect.promise(() => html2canvas(graph, { height: 850 }).then((canvas) => canvas.toDataURL("image/png")));
@@ -179,7 +188,7 @@ const getGraphSource = (graph: HTMLElement) =>
 const createPdfBlob = (element: React.ReactElement<DocumentProps>) =>
     Effect.tryPromise({
         try: () => pdf(element).toBlob(),
-        catch: (error) => Effect.logError(error),
+        catch: (error) => Effect.logError(error)
     });
 
 function wrapCell(value: number | string | boolean): string {
@@ -209,7 +218,7 @@ export const downloadCsv = Effect.gen(function* () {
         lccComparisonRows: createLccComparisonRows(measures, nameMap, baselineID),
         lccBaseline: createLccBaselineRows(measures, nameMap, baselineID),
         npvCosts: createNpvCategoryRow(measures),
-        lccResourceRows: createLccResourceRows(measures),
+        lccResourceRows: createLccResourceRows(measures)
     };
 
     const altNames = alternatives.map((alt) => alt.name);
@@ -225,8 +234,8 @@ export const downloadCsv = Effect.gen(function* () {
                 dollarFormatter.format(row.investment),
                 dollarFormatter.format(row.lifeCycleCost),
                 wholeNumberFormatter.format(row.energy),
-                wholeNumberFormatter.format(row.ghgEmissions),
-            ].map(wrapCell),
+                wholeNumberFormatter.format(row.ghgEmissions)
+            ].map(wrapCell)
         ),
         [],
         ["Life Cycle Results Relative to Baseline Alternative"],
@@ -242,7 +251,7 @@ export const downloadCsv = Effect.gen(function* () {
             "SPP",
             "DPP",
             "Change in Energy",
-            "Change in GHG (kg CO2e)",
+            "Change in GHG (kg CO2e)"
         ],
         ...summary.lccBaseline.map((row) =>
             [
@@ -256,8 +265,8 @@ export const downloadCsv = Effect.gen(function* () {
                 numberFormatter.format(row.spp),
                 numberFormatter.format(row.dpp),
                 wholeNumberFormatter.format(row.deltaEnergy),
-                wholeNumberFormatter.format(row.deltaGhg),
-            ].map(wrapCell),
+                wholeNumberFormatter.format(row.deltaGhg)
+            ].map(wrapCell)
         ),
         [],
         ["NPV Costs by Cost Subcategory"],
@@ -269,7 +278,7 @@ export const downloadCsv = Effect.gen(function* () {
             return [
                 category ?? "",
                 subcategory ?? "",
-                ...Object.values(rest).map((value) => dollarFormatter.format(value ?? 0)),
+                ...Object.values(rest).map((value) => dollarFormatter.format(value ?? 0))
             ].map(wrapCell);
         }),
         [],
@@ -282,17 +291,17 @@ export const downloadCsv = Effect.gen(function* () {
             return [
                 category ?? "",
                 subcategory ?? "",
-                ...Object.values(rest).map((value) => wholeNumberFormatter.format(value ?? 0)),
+                ...Object.values(rest).map((value) => wholeNumberFormatter.format(value ?? 0))
             ].map(wrapCell);
-        }),
+        })
     ];
 
     const annual: Annual = {
         alternativeNpvCashflows: project.alternatives.map((id) =>
-            createAnnualCostTypeNpvCashflowRow(required, optionalsByTag, id, true),
+            createAnnualCostTypeNpvCashflowRow(required, optionalsByTag, id, true)
         ),
         npvCashflowComparison: createNpvCashflowComparisonRow(required),
-        npvCashflowComparisonSummary: getSummaryRow(),
+        npvCashflowComparisonSummary: getSummaryRow()
     };
 
     function getSummaryRow(): NpvCashflowComparisonSummary {
@@ -317,7 +326,7 @@ export const downloadCsv = Effect.gen(function* () {
             "Total",
             alternatives
                 .map((alt) => dollarFormatter.format((annual.npvCashflowComparisonSummary[`${alt.id}`] as number) ?? 0))
-                .map(wrapCell),
+                .map(wrapCell)
         ],
         [],
         "Annual Results for Alternative",
@@ -340,7 +349,7 @@ export const downloadCsv = Effect.gen(function* () {
                     "Non-Recurring",
                     "Recurring",
                     "Monetary",
-                    "Total",
+                    "Total"
                 ],
                 ...altFlows.map((row) => {
                     return [
@@ -357,13 +366,13 @@ export const downloadCsv = Effect.gen(function* () {
                         dollarFormatter.format(row.implementation ?? 0),
                         dollarFormatter.format(row.recurringContract ?? 0),
                         dollarFormatter.format(row.otherCosts ?? 0),
-                        dollarFormatter.format(row.total ?? 0),
+                        dollarFormatter.format(row.total ?? 0)
                     ].map(wrapCell);
                 }),
-                [],
+                []
             ];
         }),
-        [],
+        []
     ];
 
     const csv = [
@@ -379,7 +388,7 @@ export const downloadCsv = Effect.gen(function* () {
         [],
         ["Annual Results"],
         [],
-        ...annualResults,
+        ...annualResults
     ];
 
     const blob = yield* createCsvBlob(csv.join("\n"));
@@ -398,10 +407,10 @@ export const downloadE3Request = (builder: RequestBuilder) =>
 
         download(
             new Blob([JSON.stringify(builder.build(), null, 2)], {
-                type: "application/json",
+                type: "application/json"
             }),
             `${project.name}-E3.json`,
-            "application/json",
+            "application/json"
         );
     });
 
@@ -422,8 +431,8 @@ export const downloadDebugInfo = (builder?: RequestBuilder) =>
             zipGen.file(
                 `${escapedProjectName}-E3.json`,
                 new Blob([JSON.stringify(builder.build(), null, 2)], {
-                    type: "application/json",
-                }),
+                    type: "application/json"
+                })
             );
         }
 
@@ -439,7 +448,7 @@ export const downloadDebugInfo = (builder?: RequestBuilder) =>
         // Download zip
         const zip = yield* Effect.tryPromise({
             try: () => zipGen.generateAsync({ type: "blob" }),
-            catch: (e) => console.error(e),
+            catch: (e) => console.error(e)
         });
         download(zip, `${project.name}-E3.zip`, "application/zip");
     });
