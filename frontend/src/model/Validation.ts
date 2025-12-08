@@ -16,7 +16,7 @@ import { combineLatest, combineLatestWith, map, mergeMap, type Observable, of, s
 import type { ZodError } from "zod";
 import { sum } from "util/Util";
 import { bind } from "@react-rxjs/core";
-import { Country } from "constants/LOCATION";
+import { Country, State } from "constants/LOCATION";
 import { AnalysisType, DollarMethod, type USLocation } from "blcc-format/Format";
 
 export type ErrorGroup = {
@@ -76,9 +76,12 @@ const hasDiscountingMethod$: Observable<string[]> = Model.discountingMethod.$.pi
 );
 
 const zipCodeValidation$: Observable<string[]> = Model.Location.zipcode.validation$.pipe(
-    combineLatestWith(Model.Location.country.$),
-    map(([zodError, country]) => {
-        return country === Country.USA ? getFieldValidationError("Zipcode", zodError) : [];
+    combineLatestWith(Model.Location.country.$, Model.Location.state.$),
+    map(([zodError, country, state]) => {
+        if (country === Country.USA && state !== State.UV) {
+            return getFieldValidationError("Zipcode", zodError);
+        }
+        return [];
     }),
 );
 
