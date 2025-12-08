@@ -155,6 +155,7 @@ export function DurationInput() {
                     ? `Warning: greater than service period (${servicePeriod} years)`
                     : undefined
             }
+            precision={0}
         />
     );
 }

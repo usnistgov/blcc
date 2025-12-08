@@ -100,6 +100,7 @@ export default function ReplacementCapitalCostFields() {
                     info={Strings.EXPECTED_LIFETIME_INFO}
                     tooltip={Strings.EXPECTED_LIFETIME_TOOLTIP}
                     error={ReplacementModel.expectedLife.useValidation}
+                    precision={0}
                 />
                 <ValueRateOfChange />
             </div>

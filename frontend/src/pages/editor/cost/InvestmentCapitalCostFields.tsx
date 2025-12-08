@@ -54,6 +54,7 @@ export default function InvestmentCapitalCostFields() {
                     getter={CapitalCostModel.expectedLife.use}
                     onChange={CapitalCostModel.Actions.setExpectedLife}
                     error={CapitalCostModel.expectedLife.useValidation}
+                    precision={0}
                 />
                 <TestNumberInput
                     className={"w-full"}
