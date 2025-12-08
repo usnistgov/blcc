@@ -1,7 +1,7 @@
 import { Defaults } from "blcc-format/Defaults";
 import { Case, DollarMethod, EmissionsRateType, GhgDataSource, type Project } from "blcc-format/Format";
 import { Version } from "blcc-format/Verison";
-import { Country } from "constants/LOCATION";
+import { Country, State } from "constants/LOCATION";
 import { Effect } from "effect";
 import { DexieService } from "model/db";
 import { BlccApiService } from "services/BlccApiService";
@@ -20,6 +20,7 @@ export function createDefaultProject(releaseYear: number): Project {
         constructionPeriod: 0,
         location: {
             country: Country.USA,
+            state: State.AL
         },
         case: Case.REF,
         alternatives: [],
