@@ -276,19 +276,6 @@ export enum State {
     WI = "WI",
     WY = "WY",
     DC = "DC",
-    AS = "AS",
-    BI = "BI",
-    GU = "GU",
-    JI = "JI",
-    JA = "JA",
-    KR = "KR",
-    MW = "MW",
-    NI = "NI",
-    PI = "PI",
-    WK = "WK",
-    NO = "NO",
-    PR = "PR",
-    VI = "VI",
 }
 
 const stateToAbbreviation: { [key: string]: State } = {
