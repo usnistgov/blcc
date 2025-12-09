@@ -102,7 +102,12 @@ function AlternativeList() {
                     <p className={"text-base-light"}>No Alternatives</p>
                 ) : (
                     alternatives
-                        .sort((alt1, alt2) => (alt1.ERCIPBaseCase ? -1 : 1))
+                        .sort((alt1, alt2) => {
+                            if (alt1.ERCIPBaseCase || alt2.ERCIPBaseCase) {
+                                return (alt1.ERCIPBaseCase ? -1 : 1);
+                            }
+                            return (alt1.id ?? 1) - (alt2.id ?? 2);
+                        })
                         .map((alt) => (
                             <AltButton
                                 key={alt.id}
