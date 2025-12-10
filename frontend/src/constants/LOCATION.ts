@@ -231,6 +231,7 @@ export enum State {
     CA = "CA",
     CO = "CO",
     CT = "CT",
+    DC = "DC",
     DE = "DE",
     FL = "FL",
     GA = "GA",
@@ -275,7 +276,6 @@ export enum State {
     WV = "WV",
     WI = "WI",
     WY = "WY",
-    DC = "DC",
 }
 
 const stateToAbbreviation: { [key: string]: State } = {
