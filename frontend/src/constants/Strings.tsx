@@ -399,7 +399,7 @@ export namespace Strings {
         </p>
     );
 
-    export const STATE = <p>State in which the project is occurring</p>;
+    export const STATE = <p>State in which the project is occurring. For US Territories select US Average.</p>;
 
     export const STUDY_PERIOD = (
         <p>
