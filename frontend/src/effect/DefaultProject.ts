@@ -20,7 +20,7 @@ export function createDefaultProject(releaseYear: number): Project {
         constructionPeriod: 0,
         location: {
             country: Country.USA,
-            state: State.AL
+            state: State.UV
         },
         case: Case.REF,
         alternatives: [],
