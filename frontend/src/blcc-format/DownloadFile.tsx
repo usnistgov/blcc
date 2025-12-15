@@ -100,8 +100,7 @@ export const downloadPdf = Effect.gen(function* () {
             lccResourceRows: createLccResourceRows(measures),
         };
 
-        const annualAlts =
-            project.alternatives.length === 0 ? alternatives.map((alt) => alt.id ?? 0) : project.alternatives;
+        const annualAlts = alternatives.map((alt) => alt.id ?? 0);
         const annual: Annual = {
             alternativeNpvCashflows: annualAlts
                 .sort((a, b) => a - b)
@@ -113,7 +112,7 @@ export const downloadPdf = Effect.gen(function* () {
         function getSummaryRow(): NpvCashflowComparisonSummary {
             let alternativeId: number;
             const summaryRow: NpvCashflowComparisonSummary = { key: -1 };
-            for (let i = 0; i < project.alternatives.length; i++) {
+            for (let i = 0; i < alternatives.length; i++) {
                 alternativeId = alternatives[i].id ?? 0;
                 summaryRow[alternativeId] = measures[i].totalCosts;
             }
@@ -313,7 +312,7 @@ export const downloadCsv = Effect.gen(function* () {
     function getSummaryRow(): NpvCashflowComparisonSummary {
         let alternativeId: number;
         const summaryRow: NpvCashflowComparisonSummary = {};
-        for (let i = 0; i < project.alternatives.length; i++) {
+        for (let i = 0; i < alternatives.length; i++) {
             alternativeId = alternatives[i].id ?? 0;
             summaryRow[alternativeId] = measures[i].totalCosts;
         }
