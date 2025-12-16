@@ -158,7 +158,11 @@ export const UseIndex = ({ cost, year }: Props) => {
             {isArray ? (
                 <View style={{ marginBottom: 6 }}>
                     <View style={{ margin: 2 }} />
-                    <InputTable header={"Usage (%)"} inputRows={(cost.useIndex as number[]) ?? []} year={year ?? -1} />
+                    <InputTable
+                        header={"Usage (%)"}
+                        inputRows={(cost.useIndex as number[]).map((n) => percentFormatter.format(n)) ?? []}
+                        year={year ?? -1}
+                    />
                 </View>
             ) : (
                 <Text style={styles.value}> {percentFormatter.format((cost?.useIndex as number) ?? 0)}</Text>
@@ -173,7 +177,11 @@ export const PhaseIn = ({ cost, year }: Props) => (
             <View style={styles.tableWrapper}>
                 <Text style={styles.text}>Phase In:&nbsp;</Text>
                 <View style={{ margin: 2 }} />
-                <InputTable header="Phase In (%)" inputRows={cost?.phaseIn} year={year ?? -1} />
+                <InputTable
+                    header="Phase In (%)"
+                    inputRows={cost?.phaseIn.map((p) => percentFormatter.format(p))}
+                    year={year ?? -1}
+                />
             </View>
         )}
     </>
@@ -190,9 +198,11 @@ export const RateOfChangeValue = ({ cost, year, project }: Props & { project: Pr
                     <InputTable
                         header={"Value Rate of Change (%)"}
                         inputRows={(cost?.rateOfChangeValue as number[]).map((val) =>
-                            project.dollarMethod === DollarMethod.CURRENT
-                                ? calculateNominalDiscountRate(val, project.inflationRate ?? Defaults.INFLATION_RATE)
-                                : val,
+                            calculateNominalPercentage(
+                                val,
+                                project.inflationRate ?? Defaults.INFLATION_RATE,
+                                project.dollarMethod === DollarMethod.CURRENT,
+                            ).toString(),
                         )}
                         year={year ?? -1}
                     />
@@ -223,7 +233,7 @@ export const RateOfChangeUnits = ({ cost, year }: Props) => {
                     <View style={{ margin: 2 }} />
                     <InputTable
                         header={"Unit Rate of Change (%)"}
-                        inputRows={cost?.rateOfChangeUnits as number[]}
+                        inputRows={(cost?.rateOfChangeUnits as number[]).map((val) => percentFormatter.format(val))}
                         year={year ?? -1}
                     />
                 </View>
@@ -234,30 +244,32 @@ export const RateOfChangeUnits = ({ cost, year }: Props) => {
     );
 };
 
-export const EscalationRates = ({ cost, year, project }: Props & { project: Project }) => (
-    <>
-        {cost?.escalation !== undefined ? (
-            <View>
-                <Text style={styles.text}>Escalation:&nbsp;</Text>
-                {Array.isArray(cost?.escalation) ? (
-                    <View style={{ marginBottom: 6 }}>
-                        <View style={{ margin: 2 }} />
-                        <InputTable
-                            header={"Escalation Rates (%)"}
-                            inputRows={cost?.escalation.map((val) =>
-                                calculateNominalPercentage(
-                                    val,
-                                    project.inflationRate ?? Defaults.INFLATION_RATE,
-                                    project.dollarMethod === DollarMethod.CURRENT,
-                                ),
-                            )}
-                            year={year ?? -1}
-                        />
-                    </View>
-                ) : (
-                    <Text style={styles.value}>{percentFormatter.format((cost?.escalation as number) ?? 0)}</Text>
-                )}
-            </View>
-        ) : null}
-    </>
-);
+export const EscalationRates = ({ cost, year, project }: Props & { project: Project }) => {
+    return (
+        <>
+            {cost?.escalation !== undefined ? (
+                <View>
+                    <Text style={styles.text}>Escalation:&nbsp;</Text>
+                    {Array.isArray(cost?.escalation) ? (
+                        <View style={{ marginBottom: 6 }}>
+                            <View style={{ margin: 2 }} />
+                            <InputTable
+                                header={"Escalation Rates (%)"}
+                                inputRows={cost?.escalation.map((val) =>
+                                    calculateNominalPercentage(
+                                        val,
+                                        project.inflationRate ?? Defaults.INFLATION_RATE,
+                                        project.dollarMethod === DollarMethod.CURRENT,
+                                    ).toString(),
+                                )}
+                                year={year ?? -1}
+                            />
+                        </View>
+                    ) : (
+                        <Text style={styles.value}>{percentFormatter.format((cost?.escalation as number) ?? 0)}</Text>
+                    )}
+                </View>
+            ) : null}
+        </>
+    );
+};

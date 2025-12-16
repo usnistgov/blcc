@@ -1,5 +1,4 @@
 import { StyleSheet, Text, View } from "@react-pdf/renderer";
-import { percentFormatter } from "util/Util";
 import InputTableRows from "./InputTableRows";
 import { blue } from "./pdfStyles";
 
@@ -30,15 +29,12 @@ const styles = StyleSheet.create({
 
 type InputTableProps = {
     header: string;
-    inputRows: number[];
+    inputRows: string[];
     year: number;
 };
 
 const InputTable = ({ header, inputRows, year }: InputTableProps) => {
-    const tableRows = inputRows.map((val: number, i: number): [number, string] => [
-        year + i,
-        percentFormatter.format(val),
-    ]);
+    const tableRows = inputRows.map((val: string, i: number): [number, string] => [year + i, val]);
 
     return (
         <View>
