@@ -18,7 +18,7 @@ import {
     makeArray,
     percentFormatter,
     toDecimal,
-    toPercentage,
+    toPercentage
 } from "util/Util";
 import { BlccRuntime } from "util/runtime";
 import { Var } from "util/var";
@@ -34,7 +34,7 @@ export type EscalationRateInfo = {
 export function toEscalationRateInfo([rates, releaseYear]: [number[], number]): EscalationRateInfo[] {
     return rates.map((rate, i) => ({
         year: releaseYear + i,
-        rate,
+        rate
     }));
 }
 
@@ -42,7 +42,7 @@ export namespace EscalationRateModel {
     export const COLUMNS = [
         {
             name: "Year",
-            key: "year",
+            key: "year"
         },
         {
             name: "Escalation Rate (%)",
@@ -70,7 +70,7 @@ export namespace EscalationRateModel {
                                     [column.key]:
                                         dollarMethod === DollarMethod.CONSTANT
                                             ? value // Real rate
-                                            : calculateRealDiscountRate(value, inflationRate), // Nominal rate
+                                            : calculateRealDiscountRate(value, inflationRate) // Nominal rate
                                 });
                             }}
                             ref={(input) => input?.focus()}
@@ -87,10 +87,10 @@ export namespace EscalationRateModel {
                 return percentFormatter.format(
                     dollarMethod === DollarMethod.CONSTANT
                         ? info.row.rate // Real rate
-                        : calculateNominalDiscountRate(info.row.rate, inflationRate), // Nominal rate
+                        : calculateNominalDiscountRate(info.row.rate, inflationRate) // Nominal rate
                 );
-            },
-        },
+            }
+        }
     ];
 
     const escalationOptic = O.optic<Cost>().guard(isEnergyCost);
@@ -104,32 +104,32 @@ export namespace EscalationRateModel {
                 // Convert to nominal rate if needed
                 dollarMethod === DollarMethod.CURRENT
                     ? calculateNominalDiscountRate(escalation, inflationRate ?? Defaults.INFLATION_RATE)
-                    : escalation,
+                    : escalation
             ),
-            map(toPercentage),
-        ),
+            map(toPercentage)
+        )
     );
 
     export const customEscalation = new Var(CostModel.cost, escalationOptic.prop("customEscalation"));
 
     export const [isConstant] = bind(
-        escalation.$.pipe(map((escalation) => escalation !== undefined && !Array.isArray(escalation))),
+        escalation.$.pipe(map((escalation) => escalation !== undefined && !Array.isArray(escalation)))
     );
 
     export const [isProjectRatesValid] = bind(
-        Model.projectEscalationRates.$.pipe(map((rates) => Array.isArray(rates))),
+        Model.projectEscalationRates.$.pipe(map((rates) => Array.isArray(rates)))
     );
 
     export const [isUsingCustomEscalationRates] = bind(customEscalation.$.pipe(map((bool) => bool ?? false)), false);
 
     export const [isProjectZipValid] = bind(
         Model.Location.zipcode.$.pipe(map((zip) => zip !== undefined && zip !== "" && zip.length === 5)),
-        false,
+        false
     );
 
     export const [isSectorValid] = bind(
         EnergyCostModel.customerSector.$.pipe(map((sector) => sector !== undefined)),
-        false,
+        false
     );
 
     /*
@@ -138,10 +138,24 @@ export namespace EscalationRateModel {
     export const [useCustomEscalationGridValues] = bind(
         escalation.$.pipe(
             filter((escalation): escalation is number[] => escalation !== undefined && Array.isArray(escalation)),
+            combineLatestWith(Model.studyPeriod.$),
+            // Change size of custom rate display if necessary
+            map(([customRates, studyPeriod]) => {
+                if (studyPeriod === undefined) return customRates;
+
+                if (customRates.length === studyPeriod) return customRates;
+
+                // If the study period is larger than the custom rates, display a default
+                if (customRates.length < studyPeriod)
+                    return [...customRates, ...makeArray(studyPeriod - customRates.length, 0)];
+
+                // Otherwise, show a smaller slice of the rates
+                return customRates.slice(0, studyPeriod - customRates.length);
+            }),
             combineLatestWith(Model.releaseYear.$),
-            map(toEscalationRateInfo),
+            map(toEscalationRateInfo)
         ),
-        [],
+        []
     );
 
     export const [useNonUSLocationGridValues] = bind(
@@ -155,23 +169,23 @@ export namespace EscalationRateModel {
                             "Fetching custom non us location escalation rates",
                             releaseYear,
                             studyPeriod,
-                            eiaCase,
+                            eiaCase
                         );
                         return yield* Effect.orElse(
                             api.fetchEscalationRates(
                                 releaseYear,
                                 releaseYear,
                                 releaseYear + (studyPeriod ?? 0),
-                                eiaCase,
+                                eiaCase
                             ),
                             () =>
                                 Effect.andThen(
                                     Effect.log("Failed to fetch escalation rates, defaulting to undefined"),
-                                    Effect.succeed(undefined),
-                                ),
+                                    Effect.succeed(undefined)
+                                )
                         );
-                    }),
-                ),
+                    })
+                )
             ),
             guard(),
             combineLatestWith(EnergyCostModel.customerSector.$, EnergyCostModel.fuelType.$),
@@ -187,8 +201,8 @@ export namespace EscalationRateModel {
             guard(),
             tap((rates) => escalation.set(rates)),
             combineLatestWith(Model.releaseYear.$),
-            map(toEscalationRateInfo),
-        ),
+            map(toEscalationRateInfo)
+        )
     );
 
     export const [useCustomZipGridValues] = bind(
@@ -196,7 +210,7 @@ export namespace EscalationRateModel {
             Model.releaseYear.$,
             Model.studyPeriod.$,
             EnergyCostModel.Location.model.zipcode.$,
-            Model.eiaCase.$,
+            Model.eiaCase.$
         ]).pipe(
             distinctUntilChanged(),
             // Make sure the zipcode exists and is 5 digits
@@ -211,7 +225,7 @@ export namespace EscalationRateModel {
                             releaseYear,
                             studyPeriod,
                             zipcode,
-                            eiaCase,
+                            eiaCase
                         );
                         return yield* Effect.orElse(
                             api.fetchEscalationRates(
@@ -219,16 +233,16 @@ export namespace EscalationRateModel {
                                 releaseYear,
                                 releaseYear + (studyPeriod ?? 0) - 1, // The study period includes the start year, so subtract 1
                                 eiaCase,
-                                zipcode ? Number.parseInt(zipcode) : undefined,
+                                zipcode ? Number.parseInt(zipcode) : undefined
                             ),
                             () =>
                                 Effect.andThen(
                                     Effect.log("Failed to fetch escalation rates, defaulting to undefined"),
-                                    Effect.succeed(undefined),
-                                ),
+                                    Effect.succeed(undefined)
+                                )
                         );
-                    }),
-                ),
+                    })
+                )
             ),
             guard(),
             combineLatestWith(EnergyCostModel.customerSector.$, EnergyCostModel.fuelType.$),
@@ -244,9 +258,9 @@ export namespace EscalationRateModel {
             guard(),
             tap((rates) => escalation.set(rates)),
             combineLatestWith(Model.releaseYear.$),
-            map(toEscalationRateInfo),
+            map(toEscalationRateInfo)
         ),
-        [],
+        []
     );
 
     export const [useProjectRatesGridValues] = bind(
@@ -264,9 +278,9 @@ export namespace EscalationRateModel {
             }),
             guard(),
             combineLatestWith(Model.releaseYear.$),
-            map(toEscalationRateInfo),
+            map(toEscalationRateInfo)
         ),
-        [],
+        []
     );
 
     export namespace Actions {
@@ -302,8 +316,8 @@ export namespace EscalationRateModel {
                 escalation.set(
                     calculateRealDiscountRate(
                         toDecimal(value),
-                        Model.inflationRate.current() ?? Defaults.INFLATION_RATE,
-                    ),
+                        Model.inflationRate.current() ?? Defaults.INFLATION_RATE
+                    )
                 );
             } else {
                 escalation.set(toDecimal(value));

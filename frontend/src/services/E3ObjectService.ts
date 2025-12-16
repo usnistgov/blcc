@@ -10,7 +10,7 @@ import {
     RequestBuilder,
     TimestepComp,
     TimestepValue,
-    VarRate,
+    VarRate
 } from "@lrd/e3-sdk";
 import {
     type CapitalCost,
@@ -32,7 +32,7 @@ import {
     type ReplacementCapitalCost,
     type ResidualValue,
     type USLocation,
-    type WaterCost,
+    type WaterCost
 } from "blcc-format/Format";
 import { Effect, Match } from "effect";
 import { DexieService } from "model/db";
@@ -57,7 +57,7 @@ export class E3ObjectService extends Effect.Service<E3ObjectService>()("E3Object
                     project.releaseYear,
                     location.zipcode,
                     project.studyPeriod,
-                    project.case,
+                    project.case
                 );
             });
 
@@ -78,7 +78,7 @@ export class E3ObjectService extends Effect.Service<E3ObjectService>()("E3Object
                 .timestepComp(
                     project.discountingMethod === DiscountingMethod.END_OF_YEAR
                         ? TimestepComp.END_OF_YEAR
-                        : TimestepComp.MID_YEAR,
+                        : TimestepComp.MID_YEAR
                 )
                 .discountRateReal(project.realDiscountRate ?? 0)
                 .discountRateNominal(project.nominalDiscountRate ?? 0)
@@ -90,7 +90,7 @@ export class E3ObjectService extends Effect.Service<E3ObjectService>()("E3Object
             // Create costs
             const costs = yield* db.getCosts;
             const costMap = new Map(
-                costs.map((cost) => [cost.id, costToBuilders(project, cost, project.studyPeriod ?? 0, emissions)]),
+                costs.map((cost) => [cost.id, costToBuilders(project, cost, project.studyPeriod ?? 0, emissions)])
             );
 
             // Define alternatives
@@ -101,7 +101,7 @@ export class E3ObjectService extends Effect.Service<E3ObjectService>()("E3Object
                     .addBcn(
                         ...alternative.costs
                             .flatMap((id) => costMap.get(id))
-                            .filter((x): x is BcnBuilder => x !== undefined),
+                            .filter((x): x is BcnBuilder => x !== undefined)
                     );
 
                 if (alternative.id) builder.id(alternative.id);
@@ -119,34 +119,34 @@ export class E3ObjectService extends Effect.Service<E3ObjectService>()("E3Object
 
         return {
             request: createE3Object.pipe(Effect.andThen(api.fetchE3Request)),
-            createE3Object,
+            createE3Object
         };
     }),
-    dependencies: [DexieService.Default, BlccApiService.Default],
+    dependencies: [DexieService.Default, BlccApiService.Default]
 }) {}
 
 function costToBuilders(
     project: Project,
     cost: Cost,
     studyPeriod: number,
-    emissions: readonly number[] | undefined,
+    emissions: readonly number[] | undefined
 ): BcnBuilder[] {
     return Match.type<Cost>().pipe(
         Match.when({ type: CostTypes.CAPITAL }, (cost) => capitalCostToBuilder(cost, project, studyPeriod)),
         Match.when({ type: CostTypes.ENERGY }, (cost) => energyCostToBuilder(project, cost, emissions)),
         Match.when({ type: CostTypes.WATER }, (cost) => waterCostToBuilder(cost, project)),
         Match.when({ type: CostTypes.REPLACEMENT_CAPITAL }, (cost) =>
-            replacementCapitalCostToBuilder(project, cost, studyPeriod),
+            replacementCapitalCostToBuilder(project, cost, studyPeriod)
         ),
         Match.when({ type: CostTypes.OMR }, (cost) => omrCostToBuilder(project, cost)),
         Match.when({ type: CostTypes.IMPLEMENTATION_CONTRACT }, (cost) =>
-            implementationContractCostToBuilder(project, cost),
+            implementationContractCostToBuilder(project, cost)
         ),
         Match.when({ type: CostTypes.RECURRING_CONTRACT }, (cost) => recurringContractCostToBuilder(project, cost)),
         Match.when({ type: CostTypes.OTHER }, (cost) => otherCostToBuilder(project, cost)),
         Match.when({ type: CostTypes.OTHER_NON_MONETARY }, (cost) => otherNonMonetaryCostToBuilder(project, cost)),
         Match.when({ type: CostTypes.ERCIP }, (cost) => ercipCostToBuilder(cost, studyPeriod)),
-        Match.exhaustive,
+        Match.exhaustive
     )(cost);
 }
 
@@ -169,8 +169,8 @@ function capitalCostToBuilder(cost: CapitalCost, project: Project, studyPeriod: 
                     .life(cost.expectedLife ?? -1)
                     .addTag(tag, "LCC", `${cost.id}`)
                     .quantity(cost.costSavings ? -1 : 1)
-                    .quantityValue(adjusted * phaseIn),
-            ),
+                    .quantityValue(adjusted * phaseIn)
+            )
         );
     } else {
         // Default BCN
@@ -184,7 +184,7 @@ function capitalCostToBuilder(cost: CapitalCost, project: Project, studyPeriod: 
                 .life(cost.expectedLife ?? -1)
                 .addTag(tag, "LCC", `${cost.id}`)
                 .quantity(cost.costSavings ? -1 : 1)
-                .quantityValue(cost.initialCost ?? 0),
+                .quantityValue(cost.initialCost ?? 0)
         );
     }
 
@@ -200,8 +200,8 @@ function capitalCostToBuilder(cost: CapitalCost, project: Project, studyPeriod: 
                 studyPeriod,
                 project,
                 [],
-                project.discountingMethod,
-            ),
+                project.discountingMethod
+            )
         );
 
     return result;
@@ -224,7 +224,7 @@ function ercipCostToBuilder(cost: ERCIPCost, studyPeriod: number): BcnBuilder[] 
                 .life(studyPeriod)
                 .addTag(tag, "LCC", `${cost.id}`)
                 .quantity(isCost ? 1 : -1)
-                .quantityValue(itemCost ?? 0),
+                .quantityValue(itemCost ?? 0)
         );
 
     addCost(cost.constructionCost, "Construction Cost", true);
@@ -237,19 +237,34 @@ function ercipCostToBuilder(cost: ERCIPCost, studyPeriod: number): BcnBuilder[] 
     return result;
 }
 
+function normalizeCustomRates(rates: number[], studyPeriod: number): number[] {
+    if (studyPeriod === undefined) return rates;
+
+    if (rates.length === studyPeriod) return rates;
+
+    // If the study period is larger than the custom rates, display a default
+    if (rates.length < studyPeriod) return [...rates, ...makeArray(studyPeriod - rates.length, 0)];
+
+    // Otherwise, show a smaller slice of the rates
+    return rates.slice(0, studyPeriod - rates.length);
+}
+
 function energyCostRecurrence(project: Project, cost: EnergyCost) {
     // We are using custom escalation for this cost.
     if (cost.escalation !== undefined) {
         const recurBuilder = new RecurBuilder().interval(1).varRate(VarRate.PERCENT_DELTA);
 
         if (Array.isArray(cost.escalation)) {
+            // Ensure custom rates confrom to study period
+            const customRates = normalizeCustomRates(cost.escalation ?? [], project.studyPeriod ?? 0);
+
             // Convert array to nominal rates if dollar method is current
             const rates =
                 project.dollarMethod === DollarMethod.CURRENT
-                    ? cost.escalation.map((rate) =>
-                          calculateNominalDiscountRate(rate, project.inflationRate ?? Defaults.INFLATION_RATE),
+                    ? customRates.map((rate) =>
+                          calculateNominalDiscountRate(rate, project.inflationRate ?? Defaults.INFLATION_RATE)
                       )
-                    : cost.escalation;
+                    : customRates;
 
             // Add 0 for the initial year, so year 1 is the first year of the analysis
             recurBuilder.varValue([0, ...rates]);
@@ -280,15 +295,15 @@ function energyCostRecurrence(project: Project, cost: EnergyCost) {
                     Match.when(FuelType.COAL, () => rate.coal),
                     Match.when(FuelType.DISTILLATE_OIL, () => rate.distillateFuelOil),
                     Match.when(FuelType.RESIDUAL_OIL, () => rate.residualFuelOil),
-                    Match.orElse(() => rate.naturalGas),
-                ),
+                    Match.orElse(() => rate.naturalGas)
+                )
             ) as number[];
 
         // Convert array to nominal rates if dollar method is current
         const nominalOrRealEscalation =
             project.dollarMethod === DollarMethod.CURRENT
                 ? escalation.map((rate) =>
-                      calculateNominalDiscountRate(rate, project.inflationRate ?? Defaults.INFLATION_RATE),
+                      calculateNominalDiscountRate(rate, project.inflationRate ?? Defaults.INFLATION_RATE)
                   )
                 : escalation;
 
@@ -306,7 +321,7 @@ function energyCostRecurrence(project: Project, cost: EnergyCost) {
 function energyCostToBuilder(
     project: Project,
     cost: EnergyCost,
-    emissions: readonly number[] | undefined,
+    emissions: readonly number[] | undefined
 ): BcnBuilder[] {
     const result = [];
 
@@ -335,7 +350,7 @@ function energyCostToBuilder(
                 .initialOccurrence(initial)
                 .recur(energyCostRecurrence(project, cost))
                 .quantityValue(cost.demandCharge)
-                .quantity(1),
+                .quantity(1)
         );
     }
 
@@ -349,7 +364,7 @@ function energyCostToBuilder(
                 .subType(BcnSubType.DIRECT)
                 .initialOccurrence(initial)
                 .quantityValue(-cost.rebate)
-                .quantity(1),
+                .quantity(1)
         );
     }
 
@@ -384,7 +399,7 @@ function energyCostToBuilder(
                 .quantityValue(1)
                 .quantityVarRate(VarRate.YEAR_BY_YEAR)
                 .quantityVarValue(emissionValues)
-                .quantityUnit("kg CO2e"),
+                .quantityUnit("kg CO2e")
         );
     }
 
@@ -415,7 +430,7 @@ function waterCostToBuilder(cost: WaterCost, project: Project): BcnBuilder[] {
                 .quantity(
                     cost.costSavings
                         ? -convertToLiters(usage.amount, cost.unit)
-                        : convertToLiters(usage.amount, cost.unit),
+                        : convertToLiters(usage.amount, cost.unit)
                 )
                 .quantityValue(convertCostPerUnitToLiters(usage.costPerUnit, cost.unit))
                 .quantityUnit(LiquidUnit.LITER);
@@ -438,7 +453,7 @@ function waterCostToBuilder(cost: WaterCost, project: Project): BcnBuilder[] {
                 .quantity(
                     cost.costSavings
                         ? -convertToLiters(disposal.amount, cost.unit)
-                        : convertToLiters(disposal.amount, cost.unit),
+                        : convertToLiters(disposal.amount, cost.unit)
                 )
                 .quantityValue(convertCostPerUnitToLiters(disposal.costPerUnit, cost.unit))
                 .quantityUnit(LiquidUnit.LITER);
@@ -449,14 +464,14 @@ function waterCostToBuilder(cost: WaterCost, project: Project): BcnBuilder[] {
             }
 
             return builder;
-        }),
+        })
     ];
 }
 
 function replacementCapitalCostToBuilder(
     project: Project,
     cost: ReplacementCapitalCost,
-    studyPeriod: number,
+    studyPeriod: number
 ): BcnBuilder[] {
     const builder = new BcnBuilder()
         .name(cost.name)
@@ -481,8 +496,8 @@ function replacementCapitalCostToBuilder(
                 studyPeriod,
                 project,
                 [],
-                project.discountingMethod,
-            ),
+                project.discountingMethod
+            )
         ];
 
     return [builder];
@@ -581,7 +596,7 @@ function applyRateOfChangeNonRecurring(
     builder: BcnBuilder,
     initialOccurrence: number,
     cost: ReplacementCapitalCost | ImplementationContractCost | OMRCost | CapitalCost,
-    project: Project,
+    project: Project
 ) {
     const recurBuilder = new RecurBuilder().interval(50).end(initialOccurrence + project.constructionPeriod + 1);
 
@@ -591,7 +606,7 @@ function applyRateOfChangeNonRecurring(
 function applyRateOfChangeRecurring(
     builder: BcnBuilder,
     cost: OMRCost | RecurringContractCost | OtherCost | OtherNonMonetary,
-    project: Project,
+    project: Project
 ) {
     const maxTimeLength = project.constructionPeriod + (project.studyPeriod ?? 50) + 1;
     const recurBuilder =
@@ -602,7 +617,7 @@ function applyRateOfChangeRecurring(
                       (cost.recurring.duration ?? maxTimeLength) +
                           cost.initialOccurrence +
                           project.constructionPeriod -
-                          1,
+                          1
                   )
             : new RecurBuilder().interval(50).end(cost.initialOccurrence + project.constructionPeriod + 1);
 
@@ -620,7 +635,7 @@ function applyRateOfChangeUnits(builder: BcnBuilder, cost: OtherCost | OtherNonM
         builder
             .quantityVarRate(VarRate.YEAR_BY_YEAR)
             .quantityVarValue(
-                Array.isArray(cost.rateOfChangeUnits) ? cost.rateOfChangeUnits : [cost.rateOfChangeUnits],
+                Array.isArray(cost.rateOfChangeUnits) ? cost.rateOfChangeUnits : [cost.rateOfChangeUnits]
             );
 }
 
@@ -634,7 +649,7 @@ function applyRateOfChangeValue(
         | ImplementationContractCost
         | ReplacementCapitalCost
         | CapitalCost,
-    project: Project,
+    project: Project
 ) {
     if (cost.rateOfChangeValue !== undefined) {
         const rateOfChangeArray = Array.isArray(cost.rateOfChangeValue)
@@ -643,7 +658,7 @@ function applyRateOfChangeValue(
         const e3Rates = rateOfChangeArray.map((rate) =>
             project.dollarMethod === DollarMethod.CURRENT
                 ? calculateNominalDiscountRate(rate, project.inflationRate ?? Defaults.INFLATION_RATE)
-                : rate,
+                : rate
         );
         recurBuilder.varRate(VarRate.PERCENT_DELTA).varValue(e3Rates);
     }
@@ -658,7 +673,7 @@ function residualValueBcn(
     studyPeriod: number,
     project: Project,
     tags: string[] = [],
-    discountingMethod: DiscountingMethod = DiscountingMethod.END_OF_YEAR,
+    discountingMethod: DiscountingMethod = DiscountingMethod.END_OF_YEAR
 ): BcnBuilder {
     const initialOccurrence = cost.type === CostTypes.REPLACEMENT_CAPITAL ? cost.initialOccurrence : 0;
 
@@ -682,7 +697,7 @@ function residualValueBcn(
         .initialOccurrence(
             cost.expectedLife != null && cost.expectedLife + initialOccurrence < studyPeriod
                 ? cost.expectedLife
-                : studyPeriod,
+                : studyPeriod
         )
         .quantity(quantity)
         .quantityValue(1);
@@ -699,7 +714,7 @@ function residualValueBcn(
     const e3Rates = rateOfChangeArray.map((rate) =>
         project.dollarMethod === DollarMethod.CURRENT
             ? calculateNominalDiscountRate(rate ?? 0, project.inflationRate ?? Defaults.INFLATION_RATE)
-            : (rate ?? 0),
+            : (rate ?? 0)
     );
     builder.quantityVarValue(e3Rates);
 
