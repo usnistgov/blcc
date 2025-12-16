@@ -3,8 +3,7 @@ import { DollarMethod, type Project, type Recurring as RecurringType } from "blc
 import {
     calculateNominalDiscountRate,
     calculateNominalPercentage,
-    calculateRealDiscountRate,
-    dollarFormatter,
+    dollarFormatterPrecise,
     percentFormatter,
 } from "util/Util";
 import InputTable from "../InputTable";
@@ -66,7 +65,7 @@ export const InitialCost = ({ cost }: Props) => (
         {cost?.initialCost !== undefined ? (
             <LabeledText
                 label={cost.costSavings ? "Initial Cost Savings (Base Year)" : "Initial Cost"}
-                text={dollarFormatter.format(cost?.initialCost)}
+                text={dollarFormatterPrecise.format(cost?.initialCost)}
             />
         ) : null}
     </>
@@ -77,7 +76,7 @@ export const CostPerUnit = ({ cost }: Props) => (
         {cost?.costPerUnit !== undefined ? (
             <LabeledText
                 label={cost.costSavings ? "Cost Savings per Unit" : "Cost per Unit"}
-                text={dollarFormatter.format(cost?.costPerUnit)}
+                text={dollarFormatterPrecise.format(cost?.costPerUnit)}
             />
         ) : null}
     </>

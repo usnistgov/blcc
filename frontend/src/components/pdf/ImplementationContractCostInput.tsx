@@ -9,7 +9,7 @@ import {
     InitialOccurence,
     ValueRateOfChange,
 } from "./components/CostComponents";
-import { dollarFormatter } from "util/Util";
+import { dollarFormatterPrecise } from "util/Util";
 import { LabeledText } from "./components/GeneralComponents";
 
 type ImplementationContractCostInputProps = {
@@ -33,7 +33,10 @@ export default function ImplementationContractCostInput({ cost, project }: Imple
             <CostSavings cost={cost} />
 
             {cost.cost ? (
-                <LabeledText label={cost.costSavings ? "Savings" : "Cost"} text={dollarFormatter.format(cost?.cost)} />
+                <LabeledText
+                    label={cost.costSavings ? "Savings" : "Cost"}
+                    text={dollarFormatterPrecise.format(cost?.cost)}
+                />
             ) : null}
 
             <InitialCost cost={cost} />

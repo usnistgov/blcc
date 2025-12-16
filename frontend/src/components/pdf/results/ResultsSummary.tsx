@@ -3,7 +3,7 @@ import type { Summary } from "blcc-format/ExportTypes";
 import { styles } from "components/pdf/pdfStyles";
 import { Checkmark, SmallText, Title } from "../components/GeneralComponents";
 import { LCCBaselineTable, LCCResourceTable, LCCResultsTable, NPVSubTable } from "./ResultsSummaryTables";
-import { dollarFormatter, numberFormatter, percentFormatter, wholeNumberFormatter } from "util/Util";
+import { dollarFormatterPrecise, numberFormatter, percentFormatter, wholeNumberFormatter } from "util/Util";
 import type { LccBaselineRow, LccComparisonRow, LCCResourceRow } from "util/ResultCalculations";
 import type { Alternative } from "blcc-format/Format";
 
@@ -14,8 +14,8 @@ const lifeCycleComparisonColumns = [
         key: "baseline",
         renderCell: (row: LccBaselineRow) => (row.baseline ? <Checkmark /> : <></>),
     },
-    { name: "Investment", key: "investment", formatter: dollarFormatter },
-    { name: "Life Cycle Cost", key: "lifeCycleCost", formatter: dollarFormatter },
+    { name: "Investment", key: "investment", formatter: dollarFormatterPrecise },
+    { name: "Life Cycle Cost", key: "lifeCycleCost", formatter: dollarFormatterPrecise },
     {
         name: "Energy",
         key: "energy",
@@ -31,9 +31,9 @@ const lifeCycleBaselineColumns = [
         key: "baseline",
         renderCell: (row: LccBaselineRow) => (row.baseline ? <Checkmark /> : <></>),
     },
-    { name: "LCC", key: "lcc", formatter: dollarFormatter },
-    { name: "Investment", key: "investment", formatter: dollarFormatter, headerStyles: { fontSize: 9 } },
-    { name: "Net Savings", key: "netSavings", formatter: dollarFormatter },
+    { name: "LCC", key: "lcc", formatter: dollarFormatterPrecise },
+    { name: "Investment", key: "investment", formatter: dollarFormatterPrecise, headerStyles: { fontSize: 9 } },
+    { name: "Net Savings", key: "netSavings", formatter: dollarFormatterPrecise },
     { name: "SIR", key: "sir", formatter: numberFormatter },
     { name: "AIRR", key: "airr", formatter: percentFormatter },
     { name: "SPP", key: "spp", formatter: numberFormatter },
@@ -68,7 +68,7 @@ export default function ResultsSummary({ alternatives, summary }: ResultSummaryP
                             return {
                                 key: `${alt.id}`,
                                 name: [alt.name],
-                                formatter: dollarFormatter,
+                                formatter: dollarFormatterPrecise,
                             };
                         }),
                     ]}

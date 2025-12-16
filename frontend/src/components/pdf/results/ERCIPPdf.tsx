@@ -10,7 +10,7 @@ import {
     type USLocation,
 } from "blcc-format/Format";
 import { Country } from "constants/LOCATION";
-import { dollarFormatter, numberFormatter, percentFormatter } from "util/Util";
+import { dollarFormatterPrecise, numberFormatter, percentFormatter } from "util/Util";
 import type { ERCIPData } from "blcc-format/ExportTypes";
 
 type ERCIPPdfProps = {
@@ -108,7 +108,7 @@ function InvestmentCosts({ alternative, costs }: { alternative: Alternative; cos
 
     const cols = [
         { name: "Category", key: "category" },
-        { name: "$", key: "cost", formatter: dollarFormatter },
+        { name: "$", key: "cost", formatter: dollarFormatterPrecise },
     ];
 
     return (
@@ -156,12 +156,12 @@ function EnergyAndWaterSavings({ ercip }: { ercip: ERCIPData }) {
         energyRows = energyRows.concat({
             name: cost.name,
             unit: cost.unit.toString(),
-            baseYearCostPerUnit: dollarFormatter.format(cost.costPerUnit),
-            y1ConsSavings: dollarFormatter.format(costOpt?.totalTagQuantity[1 + ercip.constructionPeriod] ?? 0),
-            initAnnualSavings: dollarFormatter
+            baseYearCostPerUnit: dollarFormatterPrecise.format(cost.costPerUnit),
+            y1ConsSavings: dollarFormatterPrecise.format(costOpt?.totalTagQuantity[1 + ercip.constructionPeriod] ?? 0),
+            initAnnualSavings: dollarFormatterPrecise
                 .format(costOpt?.totalTagCashflowDiscounted[1 + ercip.constructionPeriod] ?? 0)
                 .toString(),
-            discountSavings: dollarFormatter
+            discountSavings: dollarFormatterPrecise
                 .format(costOpt?.totalTagCashflowDiscounted.reduce((prev, curr) => prev + curr, 0) ?? 0)
                 .toString(),
         });
@@ -172,10 +172,10 @@ function EnergyAndWaterSavings({ ercip }: { ercip: ERCIPData }) {
                 unit: "",
                 baseYearCostPerUnit: "",
                 y1ConsSavings: "",
-                initAnnualSavings: dollarFormatter
+                initAnnualSavings: dollarFormatterPrecise
                     .format(demandChargeOpt?.totalTagCashflowDiscounted[1 + ercip.constructionPeriod] ?? 0)
                     .toString(),
-                discountSavings: dollarFormatter
+                discountSavings: dollarFormatterPrecise
                     .format(demandChargeOpt?.totalTagCashflowDiscounted.reduce((prev, curr) => prev + curr, 0) ?? 0)
                     .toString(),
             });
@@ -187,10 +187,10 @@ function EnergyAndWaterSavings({ ercip }: { ercip: ERCIPData }) {
                 unit: "",
                 baseYearCostPerUnit: "",
                 y1ConsSavings: "",
-                initAnnualSavings: dollarFormatter
+                initAnnualSavings: dollarFormatterPrecise
                     .format(rebateOpt?.totalTagCashflowDiscounted[1 + ercip.constructionPeriod] ?? 0)
                     .toString(),
-                discountSavings: dollarFormatter
+                discountSavings: dollarFormatterPrecise
                     .format(rebateOpt?.totalTagCashflowDiscounted.reduce((prev, curr) => prev + curr, 0) ?? 0)
                     .toString(),
             });
@@ -222,7 +222,7 @@ function EnergyAndWaterSavings({ ercip }: { ercip: ERCIPData }) {
             baseYearCostPerUnit: "",
             y1ConsSavings: "",
             initAnnualSavings: "",
-            discountSavings: `${dollarFormatter.format(energyTotal)}`,
+            discountSavings: `${dollarFormatterPrecise.format(energyTotal)}`,
         },
         {
             name: "Water Total:",
@@ -230,7 +230,7 @@ function EnergyAndWaterSavings({ ercip }: { ercip: ERCIPData }) {
             baseYearCostPerUnit: "",
             y1ConsSavings: "",
             initAnnualSavings: "",
-            discountSavings: `${dollarFormatter.format(waterTotal)}`,
+            discountSavings: `${dollarFormatterPrecise.format(waterTotal)}`,
         },
         {
             name: "Energy and Water Total:",
@@ -238,7 +238,7 @@ function EnergyAndWaterSavings({ ercip }: { ercip: ERCIPData }) {
             baseYearCostPerUnit: "",
             y1ConsSavings: "",
             initAnnualSavings: "",
-            discountSavings: `${dollarFormatter.format(energyWaterTotal)}`,
+            discountSavings: `${dollarFormatterPrecise.format(energyWaterTotal)}`,
         },
     ]);
 
@@ -267,7 +267,7 @@ function NonEnergySavings({ ercip }: { ercip: ERCIPData }) {
     const costRows = nonEnergyCosts.map((cost) => {
         return {
             tag: cost.name,
-            savings: dollarFormatter.format(
+            savings: dollarFormatterPrecise.format(
                 ercip.optionals
                     .find((opt) => opt.tag === `${cost.id}`)
                     ?.totalTagCashflowDiscounted.reduce((prev, curr) => prev + curr, 0) ?? 0,
@@ -277,7 +277,9 @@ function NonEnergySavings({ ercip }: { ercip: ERCIPData }) {
 
     const rows = costRows.concat({
         tag: "Total",
-        savings: dollarFormatter.format(ercip.measures.totalCostNonInvest - (ercip.measures.totalTagFlows.Energy ?? 0)),
+        savings: dollarFormatterPrecise.format(
+            ercip.measures.totalCostNonInvest - (ercip.measures.totalTagFlows.Energy ?? 0),
+        ),
     });
 
     return (

@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from "@react-pdf/renderer";
 import type { Project, WaterCost } from "blcc-format/Format";
 import { CostName, CostSavings, Description, EscalationRates, UseIndex } from "./components/CostComponents";
 import { blue, styles } from "./pdfStyles";
-import { dollarFormatter } from "util/Util";
+import { dollarFormatterPrecise } from "util/Util";
 
 const border = "1px solid #000";
 const fontSize = 10;
@@ -66,7 +66,7 @@ export default function WaterCostInput({ cost, year, project }: WaterCostInputPr
                                 {use?.amount} {cost?.unit}
                             </Text>
                             <Text style={styles.alt}>
-                                {dollarFormatter.format(use?.costPerUnit)}/{cost?.unit}
+                                {dollarFormatterPrecise.format(use?.costPerUnit)}/{cost?.unit}
                             </Text>
                         </View>
                     );
@@ -97,7 +97,7 @@ export default function WaterCostInput({ cost, year, project }: WaterCostInputPr
                                 {dis?.amount} {cost?.unit}
                             </Text>
                             <Text style={styles.alt}>
-                                {dollarFormatter.format(dis?.costPerUnit)}/{cost?.unit}
+                                {dollarFormatterPrecise.format(dis?.costPerUnit)}/{cost?.unit}
                             </Text>
                         </View>
                     );

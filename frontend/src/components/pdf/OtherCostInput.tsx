@@ -11,7 +11,7 @@ import {
 
 import type { OtherCost, Project } from "blcc-format/Format";
 import { styles } from "./pdfStyles";
-import { dollarFormatter } from "util/Util";
+import { dollarFormatterPrecise } from "util/Util";
 import { LabeledText } from "./components/GeneralComponents";
 import { BcnType } from "@lrd/e3-sdk";
 
@@ -46,7 +46,7 @@ export default function OtherCostInput({ cost, year, project }: OtherCostInputPr
             {cost?.valuePerUnit ? (
                 <LabeledText
                     label="Value per Unit"
-                    text={`${dollarFormatter.format(cost?.valuePerUnit)} per ${cost?.unit}`}
+                    text={`${dollarFormatterPrecise.format(cost?.valuePerUnit)} per ${cost?.unit}`}
                 />
             ) : null}
 

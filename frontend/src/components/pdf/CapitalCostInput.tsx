@@ -11,7 +11,7 @@ import {
     InitialOccurence,
     PhaseIn,
 } from "./components/CostComponents";
-import { dollarFormatter } from "util/Util";
+import { dollarFormatterPrecise } from "util/Util";
 import ResidualValue from "./ResidualValue";
 import { LabeledText } from "./components/GeneralComponents";
 
@@ -35,7 +35,7 @@ export default function CapitalCostInput({ cost, year, project }: CapitalCostInp
             <InitialOccurence cost={cost} />
 
             {cost?.amountFinanced ? (
-                <LabeledText label="Amount Financed:" text={dollarFormatter.format(cost?.amountFinanced)} />
+                <LabeledText label="Amount Financed:" text={dollarFormatterPrecise.format(cost?.amountFinanced)} />
             ) : null}
 
             <ExpectedLife cost={cost} />
