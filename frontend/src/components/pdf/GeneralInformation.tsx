@@ -40,7 +40,7 @@ export default function GeneralInformation({ project }: GeneralInformationProps)
                 <View style={styles.row}>
                     <LabeledText
                         containerStyle={styles.item}
-                        label="Data Release Year:"
+                        label="Data Release Year"
                         text={`${project.releaseYear}`}
                     />
                     <LabeledText containerStyle={styles.item} label="EIA Projection Scenario" text={project.case} />
