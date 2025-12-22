@@ -3,7 +3,7 @@ import type { Annual } from "blcc-format/ExportTypes";
 import { styles } from "../pdfStyles";
 import { type GridCol, Title } from "../components/GeneralComponents";
 import { CashFlowCostType, NPVComparisonTable } from "./AnnualResultsTables";
-import { dollarFormatterPrecise } from "util/Util";
+import { dollarFormatter } from "util/Util";
 import type { Alternative } from "blcc-format/Format";
 
 const costTypeColumns = [
@@ -11,40 +11,40 @@ const costTypeColumns = [
     {
         name: ["Energy", "Consumption"],
         key: "consumption",
-        formatter: dollarFormatterPrecise,
+        formatter: dollarFormatter,
     },
-    { name: ["", "Demand"], key: "demand", formatter: dollarFormatterPrecise },
-    { name: ["", "Rebates"], key: "rebates", formatter: dollarFormatterPrecise },
-    { name: ["Water", "Use"], key: "waterUse", formatter: dollarFormatterPrecise },
-    { name: ["", "Disposal"], key: "waterDisposal", formatter: dollarFormatterPrecise },
+    { name: ["", "Demand"], key: "demand", formatter: dollarFormatter },
+    { name: ["", "Rebates"], key: "rebates", formatter: dollarFormatter },
+    { name: ["Water", "Use"], key: "waterUse", formatter: dollarFormatter },
+    { name: ["", "Disposal"], key: "waterDisposal", formatter: dollarFormatter },
     {
         name: ["Capital", "Investment"],
         key: "investment",
-        formatter: dollarFormatterPrecise,
+        formatter: dollarFormatter,
     },
-    { name: ["", "OMR"], key: "omr", formatter: dollarFormatterPrecise },
-    { name: ["", "Replace"], key: "replace", formatter: dollarFormatterPrecise },
+    { name: ["", "OMR"], key: "omr", formatter: dollarFormatter },
+    { name: ["", "Replace"], key: "replace", formatter: dollarFormatter },
     {
         name: ["", "Residual Value"],
         key: "residualValue",
-        formatter: dollarFormatterPrecise,
+        formatter: dollarFormatter,
     },
     {
         name: ["Contract", "Non-Recurring"],
         key: "implementation",
-        formatter: dollarFormatterPrecise,
+        formatter: dollarFormatter,
     },
     {
         name: ["", "Recurring"],
         key: "recurringContract",
-        formatter: dollarFormatterPrecise,
+        formatter: dollarFormatter,
     },
     {
         name: ["Other", "Monetary"],
         key: "otherCosts",
-        formatter: dollarFormatterPrecise,
+        formatter: dollarFormatter,
     },
-    { name: ["", "Total"], key: "total", formatter: dollarFormatterPrecise },
+    { name: ["", "Total"], key: "total", formatter: dollarFormatter },
 ];
 
 type AnnualResultsPdfProps = {
@@ -63,7 +63,7 @@ export default function AnnualResultsPdf({
     const npvComparisonColumns: GridCol[] = [
         { name: "Year", key: "year" },
         ...alternatives.map((alt, i) => {
-            return { name: alt.name, key: `${alt.id}`, formatter: dollarFormatterPrecise };
+            return { name: alt.name, key: `${alt.id}`, formatter: dollarFormatter };
         }),
     ];
     annual.npvCashflowComparisonSummary.year = "Total";

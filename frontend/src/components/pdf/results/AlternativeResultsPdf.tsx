@@ -3,7 +3,7 @@ import type { AltResults } from "blcc-format/ExportTypes";
 import { styles } from "../pdfStyles";
 import { NpvAltCashflowTable, NpvAltResourceTable } from "./AlternativeResultsTables";
 import { Title } from "../components/GeneralComponents";
-import { dollarFormatterPrecise, numberFormatter } from "util/Util";
+import { dollarFormatter, numberFormatter } from "util/Util";
 import type { ResourceUsageRow } from "util/ResultCalculations";
 
 type AlternativeResultsPdfProps = {
@@ -30,7 +30,7 @@ export default function AlternativeResultsPdf({
                             columns={[
                                 { name: "Cost Type", key: "category" },
                                 { name: "", key: "subcategory" },
-                                { name: name, key: "alternative", formatter: dollarFormatterPrecise },
+                                { name: name, key: "alternative", formatter: dollarFormatter },
                             ]}
                             rows={altResults.alternativeNpvByCostType[index]}
                         />
