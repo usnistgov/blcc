@@ -4,6 +4,7 @@ import {
     calculateNominalDiscountRate,
     calculateNominalPercentage,
     dollarFormatterPrecise,
+    numberFormatter,
     percentFormatter,
 } from "util/Util";
 import InputTable from "../InputTable";
@@ -31,6 +32,8 @@ interface Props {
         valueRateOfChange?: number;
         phaseIn?: number[];
         escalation?: number | number[];
+        numberOfUnits?: number;
+        unit?: string;
     };
     year?: number;
 }
@@ -91,11 +94,13 @@ export const CostAdjustmentFactor = ({ cost, project }: Props & { project: Proje
         {cost?.costAdjustment !== undefined ? (
             <LabeledText
                 label="Cost Adjustment Factor"
-                text={calculateNominalPercentage(
-                    cost?.costAdjustment,
-                    project.inflationRate ?? Defaults.INFLATION_RATE,
-                    project.dollarMethod === DollarMethod.CURRENT,
-                ).toString()}
+                text={percentFormatter.format(
+                    calculateNominalPercentage(
+                        cost?.costAdjustment,
+                        project.inflationRate ?? Defaults.INFLATION_RATE,
+                        project.dollarMethod === DollarMethod.CURRENT,
+                    ),
+                )}
             />
         ) : null}
     </>
@@ -106,11 +111,13 @@ export const AnnualRateOfChange = ({ cost, project }: Props & { project: Project
         {cost?.annualRateOfChange !== undefined ? (
             <LabeledText
                 label="Annual Rate of Change"
-                text={`${calculateNominalPercentage(
-                    cost?.annualRateOfChange,
-                    project?.inflationRate ?? Defaults.INFLATION_RATE,
-                    project?.dollarMethod === DollarMethod.CURRENT,
-                ).toString()}%`}
+                text={percentFormatter.format(
+                    calculateNominalPercentage(
+                        cost?.annualRateOfChange,
+                        project?.inflationRate ?? Defaults.INFLATION_RATE,
+                        project?.dollarMethod === DollarMethod.CURRENT,
+                    ),
+                )}
             />
         ) : null}
     </>
@@ -121,11 +128,13 @@ export const ValueRateOfChange = ({ cost, project }: Props & { project: Project 
         {cost?.valueRateOfChange !== undefined ? (
             <LabeledText
                 label="Value Rate of Change"
-                text={`${calculateNominalPercentage(
-                    cost?.valueRateOfChange,
-                    project?.inflationRate ?? Defaults.INFLATION_RATE,
-                    project?.dollarMethod === DollarMethod.CURRENT,
-                ).toString()}%`}
+                text={percentFormatter.format(
+                    calculateNominalPercentage(
+                        cost?.valueRateOfChange,
+                        project?.inflationRate ?? Defaults.INFLATION_RATE,
+                        project?.dollarMethod === DollarMethod.CURRENT,
+                    ),
+                )}
             />
         ) : null}
     </>
@@ -198,11 +207,13 @@ export const RateOfChangeValue = ({ cost, year, project }: Props & { project: Pr
                     <InputTable
                         header={"Value Rate of Change (%)"}
                         inputRows={(cost?.rateOfChangeValue as number[]).map((val) =>
-                            calculateNominalPercentage(
-                                val,
-                                project.inflationRate ?? Defaults.INFLATION_RATE,
-                                project.dollarMethod === DollarMethod.CURRENT,
-                            ).toString(),
+                            numberFormatter.format(
+                                calculateNominalPercentage(
+                                    val,
+                                    project.inflationRate ?? Defaults.INFLATION_RATE,
+                                    project.dollarMethod === DollarMethod.CURRENT,
+                                ),
+                            ),
                         )}
                         year={year ?? -1}
                     />
@@ -256,11 +267,13 @@ export const EscalationRates = ({ cost, year, project }: Props & { project: Proj
                             <InputTable
                                 header={"Escalation Rates (%)"}
                                 inputRows={cost?.escalation.map((val) =>
-                                    calculateNominalPercentage(
-                                        val,
-                                        project.inflationRate ?? Defaults.INFLATION_RATE,
-                                        project.dollarMethod === DollarMethod.CURRENT,
-                                    ).toString(),
+                                    numberFormatter.format(
+                                        calculateNominalPercentage(
+                                            val,
+                                            project.inflationRate ?? Defaults.INFLATION_RATE,
+                                            project.dollarMethod === DollarMethod.CURRENT,
+                                        ),
+                                    ),
                                 )}
                                 year={year ?? -1}
                             />
@@ -271,5 +284,14 @@ export const EscalationRates = ({ cost, year, project }: Props & { project: Proj
                 </View>
             ) : null}
         </>
+    );
+};
+
+export const NumberOfUnits = ({ cost }: Props) => {
+    return (
+        <LabeledText
+            label="Number Of Units"
+            text={`${numberFormatter.format(cost?.numberOfUnits as number)} ${cost?.unit === undefined ? "" : `${cost?.unit}`}`}
+        />
     );
 };

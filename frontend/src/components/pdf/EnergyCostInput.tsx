@@ -9,7 +9,7 @@ import {
     UseIndex,
 } from "./components/CostComponents";
 import { styles } from "./pdfStyles";
-import { dollarFormatterPrecise } from "util/Util";
+import { dollarFormatterPrecise, numberFormatter } from "util/Util";
 import { LabeledText } from "./components/GeneralComponents";
 
 type EnergyCostInputProps = {
@@ -32,7 +32,7 @@ export default function EnergyCostInput({ cost, year, project }: EnergyCostInput
             {cost?.annualConsumption ? (
                 <LabeledText
                     label={cost?.costSavings ? "Annual Consumption Savings" : "Annual Consumption"}
-                    text={`${cost?.annualConsumption} ${cost?.unit}`}
+                    text={`${numberFormatter.format(cost?.annualConsumption)} ${cost?.unit}`}
                 />
             ) : null}
 

@@ -4,6 +4,7 @@ import {
     CostName,
     Description,
     InitialOccurence,
+    NumberOfUnits,
     RateOfChangeUnits,
     RateOfChangeValue,
     RateOfRecurrence,
@@ -38,9 +39,7 @@ export default function OtherNonMonetaryCostInput({ cost, year, project }: Other
 
             <InitialOccurence cost={cost} />
 
-            {cost?.numberOfUnits ? (
-                <LabeledText label="Number Of Units" text={`${cost?.numberOfUnits} ${cost?.unit}`} />
-            ) : null}
+            {cost?.numberOfUnits ? <NumberOfUnits cost={cost} /> : null}
 
             <Recurring cost={cost} />
 

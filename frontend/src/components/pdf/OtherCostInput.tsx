@@ -3,6 +3,7 @@ import {
     CostName,
     Description,
     InitialOccurence,
+    NumberOfUnits,
     RateOfChangeUnits,
     RateOfChangeValue,
     RateOfRecurrence,
@@ -46,13 +47,11 @@ export default function OtherCostInput({ cost, year, project }: OtherCostInputPr
             {cost?.valuePerUnit ? (
                 <LabeledText
                     label="Value per Unit"
-                    text={`${dollarFormatterPrecise.format(cost?.valuePerUnit)} per ${cost?.unit}`}
+                    text={`${dollarFormatterPrecise.format(cost?.valuePerUnit)} ${cost?.unit === undefined ? "" : `per ${cost?.unit}`}`}
                 />
             ) : null}
 
-            {cost?.numberOfUnits ? (
-                <LabeledText label="Number Of Units" text={`${cost?.numberOfUnits} ${cost?.unit}`} />
-            ) : null}
+            {cost?.numberOfUnits ? <NumberOfUnits cost={cost} /> : null}
 
             <Recurring cost={cost} />
 
