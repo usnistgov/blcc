@@ -1,7 +1,6 @@
 import { View } from "@react-pdf/renderer";
-import { DollarMethod, type CapitalCost, type Project } from "blcc-format/Format";
+import type { CapitalCost, Project } from "blcc-format/Format";
 import {
-    AnnualRateOfChange,
     CostAdjustmentFactor,
     CostName,
     CostSavings,
@@ -10,6 +9,7 @@ import {
     InitialCost,
     InitialOccurence,
     PhaseIn,
+    RateOfChangeValue,
 } from "./components/CostComponents";
 import { dollarFormatter } from "util/Util";
 import ResidualValue from "./ResidualValue";
@@ -40,7 +40,7 @@ export default function CapitalCostInput({ cost, year, project }: CapitalCostInp
 
             <ExpectedLife cost={cost} />
 
-            <AnnualRateOfChange cost={cost} project={project} />
+            <RateOfChangeValue cost={cost} project={project} />
 
             <CostAdjustmentFactor cost={cost} project={project} />
 

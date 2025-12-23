@@ -42,7 +42,7 @@ export default function WaterCostInput({ cost, year, project }: WaterCostInputPr
             <Description cost={cost} />
             <CostSavings cost={cost} />
 
-            <View style={{ marginBottom: 8 }}>
+            <View style={{ marginBottom: 8 }} wrap={false}>
                 {cost?.costSavings ? (
                     <View style={styles.key}>
                         <Text style={styles.text}>Usage Savings:&nbsp;</Text>
@@ -73,7 +73,7 @@ export default function WaterCostInput({ cost, year, project }: WaterCostInputPr
                 })}
             </View>
 
-            <View style={{ marginBottom: 8 }}>
+            <View style={{ marginBottom: 8 }} wrap={false}>
                 {cost?.costSavings ? (
                     <View style={styles.key}>
                         <Text style={styles.text}>Disposal Savings:&nbsp;</Text>

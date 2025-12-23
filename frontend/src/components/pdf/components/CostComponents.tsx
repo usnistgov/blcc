@@ -142,7 +142,15 @@ export const ValueRateOfChange = ({ cost, project }: Props & { project: Project 
 );
 
 export const Recurring = ({ cost }: Props) => (
-    <LabeledText label="Recurring" text={cost?.recurring !== undefined ? "Yes" : "No"} />
+    <>
+        <LabeledText label="Recurring" text={cost?.recurring !== undefined ? "Yes" : "No"} />
+        {cost?.recurring?.rateOfRecurrence !== undefined ? (
+            <LabeledText label="Rate of Recurrence" text={`${cost?.recurring.rateOfRecurrence} year(s)`} />
+        ) : null}
+        {cost?.recurring?.duration !== undefined ? (
+            <LabeledText label="Duration" text={`${cost?.recurring.duration} year(s)`} />
+        ) : null}
+    </>
 );
 
 export const InitialOccurence = ({ cost }: Props) => (
@@ -153,13 +161,6 @@ export const InitialOccurence = ({ cost }: Props) => (
     </>
 );
 
-export const RateOfRecurrence = ({ cost }: Props) => (
-    <>
-        {cost?.recurring?.rateOfRecurrence !== undefined ? (
-            <LabeledText label="Rate of Recurrence" text={`${cost?.recurring.rateOfRecurrence} year(s)`} />
-        ) : null}
-    </>
-);
 export const UseIndex = ({ cost, year }: Props) => {
     const isArray = Array.isArray(cost?.useIndex);
     return (
@@ -257,10 +258,11 @@ export const RateOfChangeUnits = ({ cost, year }: Props) => {
 };
 
 export const EscalationRates = ({ cost, year, project }: Props & { project: Project }) => {
+    const isArray = Array.isArray(cost?.escalation);
     return (
         <>
             {cost?.escalation !== undefined ? (
-                <View>
+                <View style={isArray ? { margin: 0 } : styles.key} wrap={false}>
                     <Text style={styles.text}>Escalation:&nbsp;</Text>
                     {Array.isArray(cost?.escalation) ? (
                         <View style={{ marginBottom: 6 }}>
@@ -280,7 +282,16 @@ export const EscalationRates = ({ cost, year, project }: Props & { project: Proj
                             />
                         </View>
                     ) : (
-                        <Text style={styles.value}>{percentFormatter.format((cost?.escalation as number) ?? 0)}</Text>
+                        <Text style={styles.value}>
+                            {numberFormatter.format(
+                                calculateNominalPercentage(
+                                    cost?.escalation as number,
+                                    project.inflationRate ?? Defaults.INFLATION_RATE,
+                                    project.dollarMethod === DollarMethod.CURRENT,
+                                ),
+                            )}
+                            %
+                        </Text>
                     )}
                 </View>
             ) : null}

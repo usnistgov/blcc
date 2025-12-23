@@ -6,9 +6,8 @@ import {
     Description,
     InitialCost,
     InitialOccurence,
-    RateOfChangeUnits,
     RateOfChangeValue,
-    RateOfRecurrence,
+    Recurring,
 } from "components/pdf/components/CostComponents";
 
 type OmrCostInputProps = {
@@ -30,15 +29,9 @@ export default function OmrCostInput({ cost, year, project }: OmrCostInputProps)
 
             <InitialOccurence cost={cost} />
 
-            {cost.recurring ? (
-                <>
-                    <RateOfRecurrence cost={cost} />
-                    <RateOfChangeValue cost={cost} year={year} project={project} />
-                    <RateOfChangeUnits cost={cost} year={year} />
-                </>
-            ) : (
-                <></>
-            )}
+            <RateOfChangeValue cost={cost} year={year} project={project} />
+
+            <Recurring cost={cost} />
         </View>
     );
 }

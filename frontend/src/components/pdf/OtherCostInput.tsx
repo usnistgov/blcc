@@ -6,7 +6,6 @@ import {
     NumberOfUnits,
     RateOfChangeUnits,
     RateOfChangeValue,
-    RateOfRecurrence,
     Recurring,
 } from "./components/CostComponents";
 
@@ -55,13 +54,11 @@ export default function OtherCostInput({ cost, year, project }: OtherCostInputPr
 
             <Recurring cost={cost} />
 
-            {cost?.recurring ? (
-                <>
-                    <RateOfRecurrence cost={cost} />
-                    <RateOfChangeValue cost={cost} year={year} project={project} />
-                    <RateOfChangeUnits cost={cost} year={year} />
-                </>
-            ) : null}
+            <RateOfChangeValue cost={cost} year={year} project={project} />
+
+            <RateOfChangeUnits cost={cost} year={year} />
+
+            <Recurring cost={cost} />
         </View>
     );
 }
