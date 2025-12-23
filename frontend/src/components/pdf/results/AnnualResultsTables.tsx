@@ -14,12 +14,7 @@ export function NPVComparisonTable({ columns, rows, summary }: NpvComparisonTabl
     return (
         <View wrap={false}>
             <Text style={styles.heading}>NPV Cash Flow Comparison</Text>
-            <Grid
-                columns={columns}
-                rows={rows}
-                summary={summary}
-                containerStyle={{ marginBottom: 10, maxWidth: 300 }}
-            />
+            <Grid columns={columns} rows={rows} summary={summary} containerStyle={{ marginBottom: 10 }} />
         </View>
     );
 }

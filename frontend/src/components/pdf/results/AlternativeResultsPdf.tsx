@@ -21,7 +21,7 @@ export default function AlternativeResultsPdf({
 }: AlternativeResultsPdfProps) {
     return (
         <View style={styles.section} break>
-            <Title title="Annual Results for Alternative" />
+            <Title title="Alternative Results" />
             <View>
                 {altNames.map((name, index) => (
                     <View key={name}>

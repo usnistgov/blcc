@@ -12,7 +12,7 @@ export function NpvAltCashflowTable({ columns, rows }: NpvAltCashflowTableProps)
     return (
         <View wrap={false}>
             <Text style={styles.subHeading}>NPV by Cost Type</Text>
-            <Grid columns={columns} rows={rows} containerStyle={{ marginBottom: 10, maxWidth: 390 }} />
+            <Grid columns={columns} rows={rows} containerStyle={{ marginBottom: 10 }} />
         </View>
     );
 }
@@ -26,7 +26,7 @@ export function NpvAltResourceTable({ columns, rows }: NpvAltResourceTableProps)
     return (
         <View wrap={false}>
             <Text style={styles.subHeading}>Resource Use and Emissions</Text>
-            <Grid columns={columns} rows={rows} containerStyle={{ marginBottom: 10, maxWidth: 520 }} />
+            <Grid columns={columns} rows={rows} containerStyle={{ marginBottom: 10 }} />
         </View>
     );
 }
