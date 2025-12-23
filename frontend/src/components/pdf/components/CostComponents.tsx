@@ -95,13 +95,13 @@ export const CostAdjustmentFactor = ({ cost, project }: Props & { project: Proje
         {cost?.costAdjustment !== undefined ? (
             <LabeledText
                 label="Cost Adjustment Factor"
-                text={percentFormatter.format(
+                text={`${numberFormatter.format(
                     calculateNominalPercentage(
                         cost?.costAdjustment,
                         project.inflationRate ?? Defaults.INFLATION_RATE,
                         project.dollarMethod === DollarMethod.CURRENT,
                     ),
-                )}
+                )}%`}
             />
         ) : null}
     </>
@@ -112,13 +112,13 @@ export const AnnualRateOfChange = ({ cost, project }: Props & { project: Project
         {cost?.annualRateOfChange !== undefined ? (
             <LabeledText
                 label="Annual Rate of Change"
-                text={percentFormatter.format(
+                text={`${numberFormatter.format(
                     calculateNominalPercentage(
                         cost?.annualRateOfChange,
                         project?.inflationRate ?? Defaults.INFLATION_RATE,
                         project?.dollarMethod === DollarMethod.CURRENT,
                     ),
-                )}
+                )}%`}
             />
         ) : null}
     </>
@@ -129,13 +129,13 @@ export const ValueRateOfChange = ({ cost, project }: Props & { project: Project 
         {cost?.valueRateOfChange !== undefined ? (
             <LabeledText
                 label="Value Rate of Change"
-                text={percentFormatter.format(
+                text={`${numberFormatter.format(
                     calculateNominalPercentage(
                         cost?.valueRateOfChange,
                         project?.inflationRate ?? Defaults.INFLATION_RATE,
                         project?.dollarMethod === DollarMethod.CURRENT,
                     ),
-                )}
+                )}%`}
             />
         ) : null}
     </>

@@ -1,5 +1,5 @@
 import { View } from "@react-pdf/renderer";
-import type { CapitalCost, Project } from "blcc-format/Format";
+import { DollarMethod, type CapitalCost, type Project } from "blcc-format/Format";
 import {
     AnnualRateOfChange,
     CostAdjustmentFactor,
