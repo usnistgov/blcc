@@ -22,7 +22,10 @@ export default function GeneralInformation({ project }: GeneralInformationProps)
             ) : null}
             <br />
             {project.description ? (
-                <LabeledText containerStyle={styles.desc} label="Project Description" text={project.description} />
+                <>
+                    <Text style={styles.text}>Project Description: </Text>
+                    <Text style={styles.value}>{project.description}</Text>
+                </>
             ) : null}
             <View style={{ ...styles.container, margin: 0 }}>
                 <View style={styles.key}>

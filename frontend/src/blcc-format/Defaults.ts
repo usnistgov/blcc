@@ -18,4 +18,6 @@ export namespace Defaults {
 
     // The ID of the project in the database.
     export const PROJECT_ID: ID = 1;
+
+    export const COST_ADJUSTMENT_FACTOR = 0;
 }

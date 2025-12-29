@@ -91,20 +91,16 @@ export const ExpectedLife = ({ cost }: Props) => (
 );
 
 export const CostAdjustmentFactor = ({ cost, project }: Props & { project: Project }) => (
-    <>
-        {cost?.costAdjustment !== undefined ? (
-            <LabeledText
-                label="Cost Adjustment Factor"
-                text={`${numberFormatter.format(
-                    calculateNominalPercentage(
-                        cost?.costAdjustment,
-                        project.inflationRate ?? Defaults.INFLATION_RATE,
-                        project.dollarMethod === DollarMethod.CURRENT,
-                    ),
-                )}%`}
-            />
-        ) : null}
-    </>
+    <LabeledText
+        label="Cost Adjustment Factor"
+        text={`${numberFormatter.format(
+            calculateNominalPercentage(
+                cost?.costAdjustment ?? Defaults.COST_ADJUSTMENT_FACTOR,
+                project.inflationRate ?? Defaults.INFLATION_RATE,
+                project.dollarMethod === DollarMethod.CURRENT,
+            ),
+        )}%`}
+    />
 );
 
 export const AnnualRateOfChange = ({ cost, project }: Props & { project: Project }) => (
@@ -258,6 +254,7 @@ export const RateOfChangeUnits = ({ cost, year }: Props) => {
 };
 
 export const EscalationRates = ({ cost, year, project }: Props & { project: Project }) => {
+    console.log(cost.escalation);
     const isArray = Array.isArray(cost?.escalation);
     return (
         <>

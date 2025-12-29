@@ -53,32 +53,32 @@ export default function Alternatives({ alts, costs, releaseYear, project }: Alte
                         {getAltCosts(alt)?.map((cost: Cost) => {
                             return (
                                 <View style={styles.costContainer} key={cost.id}>
+                                    {cost.type === CostTypes.ENERGY && (
+                                        <EnergyCostInput cost={cost} year={releaseYear} project={project} />
+                                    )}
+                                    {cost.type === CostTypes.WATER && (
+                                        <WaterCostInput cost={cost} year={releaseYear} project={project} />
+                                    )}
                                     {cost.type === CostTypes.CAPITAL && (
                                         <CapitalCostInput cost={cost} year={releaseYear} project={project} />
-                                    )}
-                                    {cost.type === CostTypes.OMR && (
-                                        <OmrCostInput cost={cost} year={releaseYear} project={project} />
                                     )}
                                     {cost.type === CostTypes.REPLACEMENT_CAPITAL && (
                                         <ReplacementCapitalCostInput cost={cost} year={releaseYear} project={project} />
                                     )}
-                                    {cost.type === CostTypes.ENERGY && (
-                                        <EnergyCostInput cost={cost} year={releaseYear} project={project} />
-                                    )}
-                                    {cost.type === CostTypes.OTHER && (
-                                        <OtherCostInput cost={cost} year={releaseYear} project={project} />
-                                    )}
-                                    {cost.type === CostTypes.OTHER_NON_MONETARY && (
-                                        <OtherNonMonetaryCostInput cost={cost} year={releaseYear} project={project} />
-                                    )}
-                                    {cost.type === CostTypes.WATER && (
-                                        <WaterCostInput cost={cost} year={releaseYear} project={project} />
+                                    {cost.type === CostTypes.OMR && (
+                                        <OmrCostInput cost={cost} year={releaseYear} project={project} />
                                     )}
                                     {cost.type === CostTypes.IMPLEMENTATION_CONTRACT && (
                                         <ImplementationContractCostInput cost={cost} project={project} />
                                     )}
                                     {cost.type === CostTypes.RECURRING_CONTRACT && (
                                         <RecurringContractCostInput cost={cost} year={releaseYear} project={project} />
+                                    )}
+                                    {cost.type === CostTypes.OTHER && (
+                                        <OtherCostInput cost={cost} year={releaseYear} project={project} />
+                                    )}
+                                    {cost.type === CostTypes.OTHER_NON_MONETARY && (
+                                        <OtherNonMonetaryCostInput cost={cost} year={releaseYear} project={project} />
                                     )}
                                 </View>
                             );
