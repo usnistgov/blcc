@@ -29,8 +29,14 @@ export default function ShareOfLcc({ measure, offscreen = false }: ShareOfLccGra
                         ["Energy", measure.totalTagFlows.Energy ?? 0],
                         ["Water", measure.totalTagFlows.Water ?? 0],
                         ["OMR", measure.totalTagFlows.OMR ?? 0],
-                        ["Replacement", measure.totalTagFlows.Replacement ?? 0],
+                        ["Replacement", measure.totalTagFlows["Replacement Capital"] ?? 0],
                         ["Residual Value", measure.totalTagFlows["Residual Value"] ?? 0],
+                        [
+                            "Contract",
+                            (measure.totalTagFlows["Recurring Contract Cost"] ?? 0) +
+                                (measure.totalTagFlows["Implementation Contract Cost"] ?? 0),
+                        ],
+                        ["Other", measure.totalTagFlows.Other ?? 0],
                     ],
                 }),
         });

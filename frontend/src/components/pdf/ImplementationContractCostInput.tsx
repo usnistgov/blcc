@@ -1,15 +1,14 @@
 import { View } from "@react-pdf/renderer";
 import type { ImplementationContractCost, Project } from "blcc-format/Format";
 import {
-    AnnualRateOfChange,
     CostName,
     CostSavings,
     Description,
     InitialCost,
     InitialOccurence,
-    ValueRateOfChange,
+    RateOfChangeValue,
 } from "./components/CostComponents";
-import { dollarFormatter } from "util/Util";
+import { dollarFormatterPrecise } from "util/Util";
 import { LabeledText } from "./components/GeneralComponents";
 
 type ImplementationContractCostInputProps = {
@@ -24,21 +23,20 @@ export default function ImplementationContractCostInput({ cost, project }: Imple
 
             <Description cost={cost} />
 
-            {cost.initialOccurrence ? (
-                <LabeledText label="Occurrence" text={`Year - ${cost?.initialOccurrence}`} />
-            ) : null}
-
             <InitialOccurence cost={cost} />
 
             <CostSavings cost={cost} />
 
             {cost.cost ? (
-                <LabeledText label={cost.costSavings ? "Savings" : "Cost"} text={dollarFormatter.format(cost?.cost)} />
+                <LabeledText
+                    label={cost.costSavings ? "Savings" : "Cost"}
+                    text={dollarFormatterPrecise.format(cost?.cost)}
+                />
             ) : null}
 
             <InitialCost cost={cost} />
 
-            <ValueRateOfChange cost={cost} project={project} />
+            <RateOfChangeValue cost={cost} project={project} />
         </View>
     );
 }

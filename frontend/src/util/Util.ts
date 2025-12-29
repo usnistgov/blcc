@@ -15,6 +15,12 @@ export const dollarFormatter = new Intl.NumberFormat("en-US", {
     maximumFractionDigits: 0,
 });
 
+export const dollarFormatterPrecise = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 100,
+});
+
 export const numberFormatter = Intl.NumberFormat("en-US", {
     maximumFractionDigits: 2,
 });

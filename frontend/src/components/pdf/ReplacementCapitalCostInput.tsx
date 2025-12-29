@@ -1,8 +1,6 @@
 import { View } from "@react-pdf/renderer";
 import type { Project, ReplacementCapitalCost } from "blcc-format/Format";
 import {
-    AnnualRateOfChange,
-    CostAdjustmentFactor,
     CostName,
     CostSavings,
     Description,
@@ -10,6 +8,7 @@ import {
     InitialCost,
     InitialOccurence,
     PhaseIn,
+    RateOfChangeValue,
 } from "components/pdf/components/CostComponents";
 import ResidualValue from "./ResidualValue";
 import { LabeledText } from "./components/GeneralComponents";
@@ -35,7 +34,7 @@ export default function ReplacementCapitalCostInput({ cost, year, project }: Rep
 
             <ExpectedLife cost={cost} />
 
-            <AnnualRateOfChange cost={cost} project={project} />
+            <RateOfChangeValue cost={cost} project={project} />
 
             <LabeledText label="Residual Value" text={cost?.residualValue ? "Yes" : "No"} />
 

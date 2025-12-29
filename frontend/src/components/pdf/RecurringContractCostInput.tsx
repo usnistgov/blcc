@@ -1,14 +1,12 @@
 import { View } from "@react-pdf/renderer";
 import type { Project, RecurringContractCost } from "blcc-format/Format";
 import {
-    AnnualRateOfChange,
     CostName,
     CostSavings,
     Description,
     InitialCost,
     InitialOccurence,
     RateOfChangeValue,
-    RateOfRecurrence,
     Recurring,
 } from "components/pdf/components/CostComponents";
 
@@ -31,15 +29,9 @@ export default function RecurringContractCostInput({ cost, year, project }: Recu
 
             <InitialCost cost={cost} />
 
-            <AnnualRateOfChange cost={cost} project={project} />
+            <RateOfChangeValue cost={cost} year={year} project={project} />
 
             <Recurring cost={cost} />
-            {cost.recurring ? (
-                <>
-                    <RateOfRecurrence cost={cost} year={year} />
-                    <RateOfChangeValue cost={cost} year={year} project={project} />
-                </>
-            ) : null}
         </View>
     );
 }

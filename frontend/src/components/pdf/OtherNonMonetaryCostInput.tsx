@@ -4,13 +4,11 @@ import {
     CostName,
     Description,
     InitialOccurence,
+    NumberOfUnits,
     RateOfChangeUnits,
-    RateOfChangeValue,
-    RateOfRecurrence,
     Recurring,
 } from "components/pdf/components/CostComponents";
 import { styles } from "components/pdf/pdfStyles";
-import { LabeledText } from "./components/GeneralComponents";
 
 type OtherNonMonetaryCostInputProps = {
     cost: OtherNonMonetary;
@@ -38,19 +36,11 @@ export default function OtherNonMonetaryCostInput({ cost, year, project }: Other
 
             <InitialOccurence cost={cost} />
 
-            {cost?.numberOfUnits ? (
-                <LabeledText label="Number Of Units" text={`${cost?.numberOfUnits} ${cost?.unit}`} />
-            ) : null}
+            {cost?.numberOfUnits ? <NumberOfUnits cost={cost} /> : null}
+
+            <RateOfChangeUnits cost={cost} year={year} />
 
             <Recurring cost={cost} />
-
-            {cost?.recurring ? (
-                <>
-                    <RateOfRecurrence cost={cost} />
-                    <RateOfChangeValue cost={cost} year={year} project={project} />
-                    <RateOfChangeUnits cost={cost} year={year} />
-                </>
-            ) : null}
         </View>
     );
 }

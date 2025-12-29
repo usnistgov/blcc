@@ -15,7 +15,7 @@ export default function InvestmentCapitalCostFields() {
     const inflation = Model.inflationRate.use() ?? Defaults.INFLATION_RATE;
     const isDollarMethodCurrent = Model.useIsDollarMethodCurrent();
     const costAdjustmentFactor = calculateNominalPercentage(
-        CapitalCostModel.useCostAdjustmentFactor() ?? 0,
+        CapitalCostModel.useCostAdjustmentFactor() ?? Defaults.COST_ADJUSTMENT_FACTOR,
         inflation ?? Defaults.INFLATION_RATE,
         isDollarMethodCurrent,
     );

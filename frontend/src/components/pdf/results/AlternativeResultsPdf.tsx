@@ -3,7 +3,7 @@ import type { AltResults } from "blcc-format/ExportTypes";
 import { styles } from "../pdfStyles";
 import { NpvAltCashflowTable, NpvAltResourceTable } from "./AlternativeResultsTables";
 import { Title } from "../components/GeneralComponents";
-import { dollarFormatter, wholeNumberFormatter } from "util/Util";
+import { dollarFormatter, numberFormatter } from "util/Util";
 import type { ResourceUsageRow } from "util/ResultCalculations";
 
 type AlternativeResultsPdfProps = {
@@ -21,7 +21,7 @@ export default function AlternativeResultsPdf({
 }: AlternativeResultsPdfProps) {
     return (
         <View style={styles.section} break>
-            <Title title="Annual Results for Alternative" />
+            <Title title="Alternative Results" />
             <View>
                 {altNames.map((name, index) => (
                     <View key={name}>
@@ -44,7 +44,7 @@ export default function AlternativeResultsPdf({
                                     renderCell: (row: ResourceUsageRow) => {
                                         return (
                                             <Text style={styles.smallFontSize}>
-                                                {wholeNumberFormatter.format(row.consumption ?? 0)} gJ
+                                                {numberFormatter.format(row.consumption ?? 0)} gJ
                                             </Text>
                                         );
                                     },
@@ -55,7 +55,7 @@ export default function AlternativeResultsPdf({
                                     renderCell: (row: ResourceUsageRow) => {
                                         return (
                                             <Text style={styles.smallFontSize}>
-                                                {wholeNumberFormatter.format(row.emissions ?? 0)} kg CO2e
+                                                {numberFormatter.format(row.emissions ?? 0)} kg CO2e
                                             </Text>
                                         );
                                     },

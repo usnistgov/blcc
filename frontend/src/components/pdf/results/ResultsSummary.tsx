@@ -3,7 +3,7 @@ import type { Summary } from "blcc-format/ExportTypes";
 import { styles } from "components/pdf/pdfStyles";
 import { Checkmark, SmallText, Title } from "../components/GeneralComponents";
 import { LCCBaselineTable, LCCResourceTable, LCCResultsTable, NPVSubTable } from "./ResultsSummaryTables";
-import { dollarFormatter, numberFormatter, percentFormatter, wholeNumberFormatter } from "util/Util";
+import { dollarFormatter, numberFormatter, percentFormatter } from "util/Util";
 import type { LccBaselineRow, LccComparisonRow, LCCResourceRow } from "util/ResultCalculations";
 import type { Alternative } from "blcc-format/Format";
 
@@ -19,9 +19,9 @@ const lifeCycleComparisonColumns = [
     {
         name: "Energy",
         key: "energy",
-        renderCell: (row: LccComparisonRow) => <SmallText text={`${wholeNumberFormatter.format(row.energy)} gJ`} />,
+        renderCell: (row: LccComparisonRow) => <SmallText text={`${numberFormatter.format(row.energy)} gJ`} />,
     },
-    { name: "GHG Emissions (kg CO2e)", key: "ghgEmissions", formatter: wholeNumberFormatter },
+    { name: "GHG Emissions (kg CO2e)", key: "ghgEmissions", formatter: numberFormatter },
 ];
 
 const lifeCycleBaselineColumns = [
@@ -41,9 +41,9 @@ const lifeCycleBaselineColumns = [
     {
         name: "Change in Energy",
         key: "deltaEnergy",
-        renderCell: (row: LccBaselineRow) => <SmallText text={`${wholeNumberFormatter.format(row.deltaEnergy)} gJ`} />,
+        renderCell: (row: LccBaselineRow) => <SmallText text={`${numberFormatter.format(row.deltaEnergy)} gJ`} />,
     },
-    { name: "Change in GHG (kg CO2e)", key: "deltaGhg", formatter: wholeNumberFormatter },
+    { name: "Change in GHG (kg CO2e)", key: "deltaGhg", formatter: numberFormatter },
 ];
 
 type ResultSummaryProps = {
@@ -83,9 +83,7 @@ export default function ResultsSummary({ alternatives, summary }: ResultSummaryP
                                 key: `${i}`,
                                 name: [alt.name],
                                 renderCell: (row: LCCResourceRow, col: { key: string; name: string }) => (
-                                    <SmallText
-                                        text={`${wholeNumberFormatter.format(row[col.key] ?? 0)} ${row.units}`}
-                                    />
+                                    <SmallText text={`${numberFormatter.format(row[col.key] ?? 0)} ${row.units}`} />
                                 ),
                             };
                         }),

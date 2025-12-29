@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from "@react-pdf/renderer";
 import type { Project, WaterCost } from "blcc-format/Format";
 import { CostName, CostSavings, Description, EscalationRates, UseIndex } from "./components/CostComponents";
 import { blue, styles } from "./pdfStyles";
-import { dollarFormatter } from "util/Util";
+import { dollarFormatterPrecise, numberFormatter } from "util/Util";
 
 const border = "1px solid #000";
 const fontSize = 10;
@@ -42,7 +42,7 @@ export default function WaterCostInput({ cost, year, project }: WaterCostInputPr
             <Description cost={cost} />
             <CostSavings cost={cost} />
 
-            <View style={{ marginBottom: 8 }}>
+            <View style={{ marginBottom: 8 }} wrap={false}>
                 {cost?.costSavings ? (
                     <View style={styles.key}>
                         <Text style={styles.text}>Usage Savings:&nbsp;</Text>
@@ -63,17 +63,17 @@ export default function WaterCostInput({ cost, year, project }: WaterCostInputPr
                         <View key={use.season} style={styles.table}>
                             <Text style={styles.alt}>{use?.season}</Text>
                             <Text style={styles.alt}>
-                                {use?.amount} {cost?.unit}
+                                {numberFormatter.format(use?.amount)} {cost?.unit}
                             </Text>
                             <Text style={styles.alt}>
-                                {dollarFormatter.format(use?.costPerUnit)}/{cost?.unit}
+                                {dollarFormatterPrecise.format(use?.costPerUnit)}/{cost?.unit}
                             </Text>
                         </View>
                     );
                 })}
             </View>
 
-            <View style={{ marginBottom: 8 }}>
+            <View style={{ marginBottom: 8 }} wrap={false}>
                 {cost?.costSavings ? (
                     <View style={styles.key}>
                         <Text style={styles.text}>Disposal Savings:&nbsp;</Text>
@@ -94,10 +94,10 @@ export default function WaterCostInput({ cost, year, project }: WaterCostInputPr
                         <View key={dis.season} style={styles.table}>
                             <Text style={styles.alt}>{dis?.season}</Text>
                             <Text style={styles.alt}>
-                                {dis?.amount} {cost?.unit}
+                                {numberFormatter.format(dis?.amount)} {cost?.unit}
                             </Text>
                             <Text style={styles.alt}>
-                                {dollarFormatter.format(dis?.costPerUnit)}/{cost?.unit}
+                                {dollarFormatterPrecise.format(dis?.costPerUnit)}/{cost?.unit}
                             </Text>
                         </View>
                     );
