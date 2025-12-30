@@ -53,7 +53,7 @@ export default function OtherNonMonetaryCostFields() {
                 <UnitRateOfChange />
 
                 <span className={"col-span-2"}>
-                    <Recurring showDuration={false} />
+                    <Recurring />
                 </span>
             </div>
         </div>
