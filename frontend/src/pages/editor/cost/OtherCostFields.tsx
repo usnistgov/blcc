@@ -65,7 +65,7 @@ export default function OtherCostFields() {
                 <ValueRateOfChange />
                 <UnitRateOfChange />
                 <span className={"col-span-2"}>
-                    <Recurring showDuration={false} />
+                    <Recurring />
                 </span>
             </div>
         </div>

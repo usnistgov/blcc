@@ -84,10 +84,6 @@ function createDataGridColumns(name: string) {
     ];
 }
 
-type RecurringProps = {
-    showDuration?: boolean;
-};
-
 /**
  * A component that allows the user to input recurring costs. It displays a
  * checkbox that toggles the input form, and a form that allows the user to
@@ -96,7 +92,7 @@ type RecurringProps = {
  *
  * @param showValue If true, will show the value rate of change input.
  */
-export default function Recurring({ showDuration = true }: RecurringProps) {
+export default function Recurring() {
     return (
         <div>
             <Title level={5}>
@@ -111,7 +107,7 @@ export default function Recurring({ showDuration = true }: RecurringProps) {
             {RecurringModel.isRecurring() && (
                 <div className={"my-4 grid grid-cols-2 gap-x-16 gap-y-4"}>
                     <RateOfRecurrenceInput showLabel={true} />
-                    {showDuration && <DurationInput />}
+                    <DurationInput />
                 </div>
             )}
         </div>
