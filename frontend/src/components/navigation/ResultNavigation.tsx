@@ -38,6 +38,8 @@ function OffScreenElements({
     if (hasError) {
         return <></>;
     }
+    
+    measures.sort((m1, m2) => m1.altId - m2.altId);
 
     return (
         <>
