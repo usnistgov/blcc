@@ -1,8 +1,8 @@
-import { View } from "@react-pdf/renderer";
+import { View, Text } from "@react-pdf/renderer";
 import type { Summary } from "blcc-format/ExportTypes";
 import { styles } from "components/pdf/pdfStyles";
-import { Checkmark, SmallText, Title } from "../components/GeneralComponents";
-import { LCCBaselineTable, LCCResourceTable, LCCResultsTable, NPVSubTable } from "./ResultsSummaryTables";
+import { Checkmark, Grid, SmallText, Title } from "../components/GeneralComponents";
+import { LCCBaselineTable, LCCResultsTable, NPVSubTables } from "./ResultsSummaryTables";
 import { dollarFormatter, numberFormatter, percentFormatter } from "util/Util";
 import type { LccBaselineRow, LccComparisonRow, LCCResourceRow } from "util/ResultCalculations";
 import type { Alternative } from "blcc-format/Format";
@@ -52,6 +52,11 @@ type ResultSummaryProps = {
 };
 
 export default function ResultsSummary({ alternatives, summary }: ResultSummaryProps) {
+    const alternativeSets = [];
+    for (let i = 0; i < alternatives.length; i += 5) {
+        alternativeSets.push(alternatives.slice(i, i + 5));
+    }
+
     return (
         <>
             <View style={styles.section}>
@@ -60,36 +65,7 @@ export default function ResultsSummary({ alternatives, summary }: ResultSummaryP
             <View>
                 <LCCResultsTable columns={lifeCycleComparisonColumns} rows={summary.lccComparisonRows} />
                 <LCCBaselineTable columns={lifeCycleBaselineColumns} rows={summary.lccBaseline} />
-                <NPVSubTable
-                    columns={[
-                        { key: "category", name: "Cost Type" },
-                        { key: "subcategory", name: "" },
-                        ...alternatives.map((alt, i) => {
-                            return {
-                                key: `${alt.id}`,
-                                name: [alt.name],
-                                formatter: dollarFormatter,
-                            };
-                        }),
-                    ]}
-                    rows={summary.npvCosts}
-                />
-                <LCCResourceTable
-                    columns={[
-                        { key: "category", name: "Resource Type" },
-                        { key: "subcategory", name: "" },
-                        ...alternatives.map((alt, i) => {
-                            return {
-                                key: `${i}`,
-                                name: [alt.name],
-                                renderCell: (row: LCCResourceRow, col: { key: string; name: string }) => (
-                                    <SmallText text={`${numberFormatter.format(row[col.key] ?? 0)} ${row.units}`} />
-                                ),
-                            };
-                        }),
-                    ]}
-                    rows={summary.lccResourceRows}
-                />
+                <NPVSubTables alternativeSets={alternativeSets} rows={summary.npvCosts} />
             </View>
         </>
     );

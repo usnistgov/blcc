@@ -3,19 +3,51 @@ import type { NpvCashflowComparisonSummary } from "blcc-format/ExportTypes";
 import type { AnnualCostTypeNpvCashflowRow, NpvCashflowComparisonRow } from "util/ResultCalculations";
 import { Grid, type GridCol } from "../components/GeneralComponents";
 import { styles } from "../pdfStyles";
+import type { Alternative } from "blcc-format/Format";
+import { dollarFormatter } from "util/Util";
 
 type NpvComparisonTableProps = {
-    columns: GridCol[];
+    alternativeSets: Alternative[][];
     rows: NpvCashflowComparisonRow[];
     summary: NpvCashflowComparisonSummary;
 };
 
-export function NPVComparisonTable({ columns, rows, summary }: NpvComparisonTableProps) {
+export function NPVComparisonTables({ alternativeSets, rows, summary }: NpvComparisonTableProps) {
+    const firstAltSet = alternativeSets[0];
+    const remainingAltSets = alternativeSets.slice(1);
+
     return (
-        <View wrap={false}>
-            <Text style={styles.heading}>NPV Cash Flow Comparison</Text>
-            <Grid columns={columns} rows={rows} summary={summary} containerStyle={{ marginBottom: 10 }} />
-        </View>
+        <>
+            <View wrap={false}>
+                <Text style={styles.heading}>NPV Cash Flow Comparison</Text>
+                <Grid
+                    containerStyle={{ marginBottom: 10 }}
+                    key={`${firstAltSet[0].id}`}
+                    columns={[
+                        { name: "Year", key: "year" },
+                        ...firstAltSet.map((alt, i) => {
+                            return { name: alt.name, key: `${alt.id}`, formatter: dollarFormatter };
+                        }),
+                    ]}
+                    rows={rows}
+                    summary={summary}
+                />
+            </View>
+            {...remainingAltSets.map((altSet) => (
+                <Grid
+                    containerStyle={{ marginBottom: 10 }}
+                    key={`${altSet[0].id}`}
+                    columns={[
+                        { name: "Year", key: "year" },
+                        ...altSet.map((alt, i) => {
+                            return { name: alt.name, key: `${alt.id}`, formatter: dollarFormatter };
+                        }),
+                    ]}
+                    rows={rows}
+                    summary={summary}
+                />
+            ))}
+        </>
     );
 }
 

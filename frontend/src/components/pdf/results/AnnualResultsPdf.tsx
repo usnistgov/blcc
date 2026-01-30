@@ -1,10 +1,11 @@
 import { Image, Text, View } from "@react-pdf/renderer";
 import type { Annual } from "blcc-format/ExportTypes";
 import { styles } from "../pdfStyles";
-import { type GridCol, Title } from "../components/GeneralComponents";
-import { CashFlowCostType, NPVComparisonTable } from "./AnnualResultsTables";
+import { Grid, type GridCol, Title } from "../components/GeneralComponents";
+import { CashFlowCostType, NPVComparisonTables } from "./AnnualResultsTables";
 import { dollarFormatter } from "util/Util";
 import type { Alternative } from "blcc-format/Format";
+import { NpvAltCashflowTable } from "./AlternativeResultsTables";
 
 const costTypeColumns = [
     { name: ["", "Year"], key: "year" },
@@ -60,20 +61,19 @@ export default function AnnualResultsPdf({
     annualCashFlows,
     cashFlowBySubtype,
 }: AnnualResultsPdfProps) {
-    const npvComparisonColumns: GridCol[] = [
-        { name: "Year", key: "year" },
-        ...alternatives.map((alt, i) => {
-            return { name: alt.name, key: `${alt.id}`, formatter: dollarFormatter };
-        }),
-    ];
     annual.npvCashflowComparisonSummary.year = "Total";
+
+    const alternativeSets = [];
+    for (let i = 0; i < alternatives.length; i += 5) {
+        alternativeSets.push(alternatives.slice(i, i + 5));
+    }
 
     return (
         <View style={styles.section} break>
             <Title title="Annual Results" />
             <View>
-                <NPVComparisonTable
-                    columns={npvComparisonColumns}
+                <NPVComparisonTables
+                    alternativeSets={alternativeSets}
                     rows={annual.npvCashflowComparison}
                     summary={annual.npvCashflowComparisonSummary}
                 />
