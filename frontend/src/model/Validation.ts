@@ -145,6 +145,14 @@ const projectErrors$: Observable<ErrorGroup[]> = combineLatest([moreThanTwoAlter
 const alternativeCostValidation$: Observable<ErrorGroup[]> = alternatives$.pipe(
     map((alternatives) =>
         alternatives.reduce((errors, alternative) => {
+            if (alternative.name === undefined || alternative.name === "") {
+                errors.push({
+                    url: `${ALTERNATIVE_SUMMARY_PAGE}${alternative.id}`,
+                    messages: ["Name - Required"],
+                    context: alternative.name,
+                });
+            }
+
             if (alternative.costs.length < 1)
                 errors.push({
                     url: `${ALTERNATIVE_SUMMARY_PAGE}${alternative.id}`,
