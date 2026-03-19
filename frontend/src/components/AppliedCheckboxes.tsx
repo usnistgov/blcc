@@ -11,6 +11,7 @@ import { gatherSet } from "util/Operators";
 
 type AppliedCheckboxesProps = {
     defaults?: ID[];
+    disabled?: ID[];
     value$?: Observable<Set<ID>>;
     sToggle$?: Subject<ID>;
     wire?: Subject<Set<ID>>;
@@ -20,7 +21,7 @@ type AppliedCheckboxesProps = {
  * Displays a list of all alternatives as checkboxes for when a cost needs to be applied to specific alts. Can either
  * handle its own state or accept a list of alternatives to display as initial values.
  */
-export default function AppliedCheckboxes({ defaults, value$, wire, sToggle$ }: AppliedCheckboxesProps) {
+export default function AppliedCheckboxes({ defaults, disabled, value$, wire, sToggle$ }: AppliedCheckboxesProps) {
     const [internalState, state$, toggle, toggle$] = useMemo(() => {
         const [toggle$, toggle] = createSignal<ID>();
         const [internalState, state$] = bind(
@@ -47,7 +48,7 @@ export default function AppliedCheckboxes({ defaults, value$, wire, sToggle$ }: 
             {alternatives.map((alt) => (
                 <Checkbox
                     key={alt.id}
-                    disabled={state.size === 1 && state.has(alt.id ?? -1)}
+                    disabled={disabled?.includes(alt.id ?? -1) || (state.size === 1 && state.has(alt.id ?? -1))}
                     checked={state.has(alt.id ?? -1)}
                     onChange={() => toggle(alt.id ?? 0)}
                 >
