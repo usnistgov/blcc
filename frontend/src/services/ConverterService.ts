@@ -352,7 +352,7 @@ function parseAlternativesAndHashCosts(
 
         return {
             id: ++altID,
-            name: alternative.Name,
+            name: alternative.Name ?? "Unnamed Alternative",
             description: alternative.Comment,
             costs: costs
                 .map((cost) => costCache.get(objectHash(cost)))
