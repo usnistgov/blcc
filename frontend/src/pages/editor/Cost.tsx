@@ -19,7 +19,7 @@ import { useSubscribe } from "hooks/UseSubscribe";
 import useParamSync from "hooks/useParamSync";
 import { AlternativeModel } from "model/AlternativeModel";
 import { CostModel } from "model/CostModel";
-import { alternatives$ } from "model/Model";
+import { alternatives$, useAlternatives } from "model/Model";
 import { EnergyCostModel } from "model/costs/EnergyCostModel";
 import ImplementationContractCostFields from "pages/editor/cost/ImplementationContractCostFields";
 import InvestmentCapitalCostFields from "pages/editor/cost/InvestmentCapitalCostFields";
@@ -58,6 +58,12 @@ export default function Cost() {
     }, []);
 
     useSubscribe(sConfirmBaselineChange$);
+
+    const alternatives = useAlternatives();
+    const disabledAlts = useMemo(
+        () => alternatives.filter((alt) => alt.ERCIPBaseCase).map((alt) => alt.id ?? -1),
+        [alternatives],
+    );
 
     const navigate = useNavigate();
     const alternativeID = AlternativeModel.useID();
@@ -146,7 +152,11 @@ export default function Cost() {
                             <Title level={5}>
                                 <Info text={Strings.ALTERNATIVES_APPLIED_TO}>Alternatives applied to</Info>
                             </Title>
-                            <AppliedCheckboxes value$={altsThatInclude$} sToggle$={sToggleAlt$} />
+                            <AppliedCheckboxes
+                                value$={altsThatInclude$}
+                                sToggle$={sToggleAlt$}
+                                disabled={disabledAlts}
+                            />
                         </div>
                         <span className={"col-span-2"}>
                             <TestTextArea
@@ -175,7 +185,7 @@ export default function Cost() {
                     )}
                 </div>
 
-                <div className={"grow"}/>
+                <div className={"grow"} />
 
                 <div className={"max-w-screen-lg px-6"}>
                     <NistFooter rounded={false} />
