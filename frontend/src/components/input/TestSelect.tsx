@@ -5,7 +5,7 @@ import type { Key, ReactNode } from "react";
 import Nbsp from "util/Nbsp";
 import { ZodError } from "zod";
 
-export function TestSelect<T extends Key>({
+export function TestSelect<T extends Key | { value: Key; label: Key, disabled: boolean }>({
     optionGetter,
     options,
     label,
@@ -18,13 +18,15 @@ export function TestSelect<T extends Key>({
 }: {
     optionGetter?: () => T[];
     options?: T[];
-    getter: () => T | undefined;
+    getter: () => Key | undefined;
     showLabel?: boolean;
     required?: boolean;
     label?: ReactNode;
     error?: () => ZodError | undefined;
     info?: ReactNode;
 } & Omit<SelectProps, "value" | "options">) {
+    console.log(options);
+
     if (optionGetter === undefined && options === undefined)
         throw new Error("TestSelect requires either an options getter or an array of options");
 
@@ -42,8 +44,8 @@ export function TestSelect<T extends Key>({
         <>
             <Select value={getter()} {...selectProps} status={err ? "error" : undefined}>
                 {fullOptions.map((option) => (
-                    <Select.Option key={option} value={option}>
-                        {option.toString()}
+                    <Select.Option key={typeof option === "object" ? option.label : option} value={typeof option === "object" ? option.value : option} disabled={typeof option === "object" ? option.disabled : false}>
+                        {typeof option === "object" ? option.label.toString() : option.toString()}
                     </Select.Option>
                 ))}
             </Select>
