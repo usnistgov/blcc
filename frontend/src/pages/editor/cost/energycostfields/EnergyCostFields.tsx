@@ -45,7 +45,7 @@ export default function EnergyCostFields() {
                     className={"w-full"}
                     label={"Fuel Type"}
                     info={Strings.FUEL_TYPE}
-                    options={Object.values(FuelType)}
+                    options={Object.values(FuelType).map((fuel) => ({ value: fuel, label: fuel, disabled: fuel === FuelType.OTHER }))}
                     getter={EnergyCostModel.fuelType.use}
                     onChange={EnergyCostModel.Actions.setFueltype}
                     showSearch
