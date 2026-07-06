@@ -300,6 +300,7 @@ export default function GeneralInformation() {
                                 name={"studyPeriod"}
                                 required
                                 min={1}
+                                precision={0}
                                 error={Model.studyPeriod.useValidation}
                                 info={Strings.STUDY_PERIOD}
                                 onChange={(event) => {
@@ -313,6 +314,7 @@ export default function GeneralInformation() {
                                 label={"Construction Period"}
                                 name={"constructionPeriod"}
                                 min={0}
+                                precision={0}
                                 error={Model.constructionPeriod.useValidation}
                                 info={Strings.CONSTRUCTION_PERIOD}
                                 onChange={(event) => Model.constructionPeriod.set(event ?? 0)}
