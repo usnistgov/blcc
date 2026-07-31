@@ -1,7 +1,7 @@
 {
     "name": "blcc",
     "private": true,
-    "version": "0.3.31-beta",
+    "version": "0.3.32-beta",
     "scripts": {
         "dev": "vite",
         "build": "tsc && vite build",
