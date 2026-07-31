@@ -27,7 +27,7 @@ export function ErrorElements() {
     for (const error of allErrors) {
         if (error.context !== undefined && error.messages.length > 0) {
             errorElements.push(
-                <div className="flex flex-row">
+                <div className="flex flex-row" key={`${error.context}${error.messages}${error.url}`}>
                     <p className="font-bold text-base-darker pr-8">{error.context}</p>
                 </div>,
             );

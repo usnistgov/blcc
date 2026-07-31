@@ -1,3 +1,3 @@
-FROM postgres:17.5
+FROM postgres:18.4
 
 COPY ./docker-entrypoint-initdb.d /docker-entrypoint-initdb.d/

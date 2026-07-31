@@ -20,15 +20,17 @@ export function LCCResultsTable({ columns, rows }: LccResultsTableProps) {
 }
 
 type LccBaselineTableProps = {
-    columns: GridCol[];
+    columnsPt1: GridCol[];
+    columnsPt2: GridCol[];
     rows: LccBaselineRow[];
 };
 
-export function LCCBaselineTable({ columns, rows }: LccBaselineTableProps) {
+export function LCCBaselineTable({ columnsPt1, columnsPt2, rows }: LccBaselineTableProps) {
     return (
         <View wrap={false}>
             <Text style={styles.subHeading}>Life Cycle Results Relative to Baseline Alternative</Text>
-            <Grid columns={columns} rows={rows} containerStyle={{ marginBottom: 10 }} />
+            <Grid columns={columnsPt1} rows={rows} containerStyle={{ marginBottom: 10 }} />
+            <Grid columns={columnsPt2} rows={rows} containerStyle={{ marginBottom: 10 }} />
         </View>
     );
 }

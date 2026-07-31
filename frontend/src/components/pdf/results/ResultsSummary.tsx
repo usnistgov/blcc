@@ -24,7 +24,7 @@ const lifeCycleComparisonColumns = [
     { name: "GHG Emissions (kg CO2e)", key: "ghgEmissions", formatter: numberFormatter },
 ];
 
-const lifeCycleBaselineColumns = [
+const lifeCycleBaselinePt1Columns = [
     { name: "Alternative", key: "name", headerStyles: { fontSize: 9 } },
     {
         name: "Base Case",
@@ -33,7 +33,11 @@ const lifeCycleBaselineColumns = [
     },
     { name: "LCC", key: "lcc", formatter: dollarFormatter },
     { name: "Investment", key: "investment", formatter: dollarFormatter, headerStyles: { fontSize: 9 } },
-    { name: "Net Savings", key: "netSavings", formatter: dollarFormatter },
+    { name: "Net Savings", key: "netSavings", formatter: dollarFormatter }
+];
+
+
+const lifeCycleBaselinePt2Columns = [
     { name: "SIR", key: "sir", formatter: numberFormatter },
     { name: "AIRR", key: "airr", formatter: percentFormatter },
     { name: "SPP", key: "spp", formatter: numberFormatter },
@@ -64,7 +68,7 @@ export default function ResultsSummary({ alternatives, summary }: ResultSummaryP
             </View>
             <View>
                 <LCCResultsTable columns={lifeCycleComparisonColumns} rows={summary.lccComparisonRows} />
-                <LCCBaselineTable columns={lifeCycleBaselineColumns} rows={summary.lccBaseline} />
+                <LCCBaselineTable columnsPt1={lifeCycleBaselinePt1Columns} columnsPt2={lifeCycleBaselinePt2Columns} rows={summary.lccBaseline} />
                 <NPVSubTables alternativeSets={alternativeSets} rows={summary.npvCosts} />
             </View>
         </>
