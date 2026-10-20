@@ -81,8 +81,7 @@ export default function ReplacementCapitalCostFields() {
                     className={"w-full"}
                     addonAfter={"years"}
                     controls
-                    label={"Initial Occurrence"}
-                    subLabel={"(from service date)"}
+                    label={"Occurrence"}
                     precision={0}
                     getter={ReplacementModel.initialOccurrence.use}
                     onChange={ReplacementModel.Actions.setInitialOccurrence}
