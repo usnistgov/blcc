@@ -1,4 +1,4 @@
-import type { Measures, Optional, Required } from "@lrd/e3-sdk";
+import type { Measures, Optional, Required } from "@eldst/e3-sdk";
 import { EnergyUnit, FuelType, type ID } from "blcc-format/Format";
 import { getOptionalTagByAltId, getQuantitySumTag } from "util/Util";
 import { getConvertMapgJ as getConvertMapGJ } from "./UnitConversion";

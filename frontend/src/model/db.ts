@@ -1,4 +1,4 @@
-import type { Output } from "@lrd/e3-sdk";
+import type { Output } from "@eldst/e3-sdk";
 import { Defaults } from "blcc-format/Defaults";
 import type { Alternative, Cost, ID, Project } from "blcc-format/Format";
 import Dexie, { type Table } from "dexie";

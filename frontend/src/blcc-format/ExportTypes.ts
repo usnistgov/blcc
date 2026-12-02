@@ -9,7 +9,7 @@ import type {
     LCCResourceRow,
 } from "util/ResultCalculations";
 import type { Cost } from "./Format";
-import type { Measures, Optional, Required } from "@lrd/e3-sdk";
+import type { Measures, Optional, Required } from "@eldst/e3-sdk";
 
 export type Summary = {
     lccBaseline: LccBaselineRow[];

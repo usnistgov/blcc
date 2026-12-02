@@ -1,4 +1,4 @@
-import type { Output, RequestBuilder } from "@lrd/e3-sdk";
+import type { Output, RequestBuilder } from "@eldst/e3-sdk";
 import type { DocumentProps } from "@react-pdf/renderer";
 import { pdf } from "@react-pdf/renderer";
 import { Defaults } from "blcc-format/Defaults";

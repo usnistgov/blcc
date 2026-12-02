@@ -13,7 +13,7 @@ import type { OtherCost, Project } from "blcc-format/Format";
 import { styles } from "./pdfStyles";
 import { dollarFormatter } from "util/Util";
 import { LabeledText } from "./components/GeneralComponents";
-import { BcnType } from "@lrd/e3-sdk";
+import { BcnType } from "@eldst/e3-sdk";
 
 type OtherCostInputProps = {
     cost: OtherCost;

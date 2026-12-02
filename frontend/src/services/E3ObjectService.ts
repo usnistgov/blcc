@@ -11,7 +11,7 @@ import {
     TimestepComp,
     TimestepValue,
     VarRate,
-} from "@lrd/e3-sdk";
+} from "@eldst/e3-sdk";
 import {
     type CapitalCost,
     type Cost,

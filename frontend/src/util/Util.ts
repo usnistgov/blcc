@@ -1,4 +1,4 @@
-import type { Measures, Optional } from "@lrd/e3-sdk";
+import type { Measures, Optional } from "@eldst/e3-sdk";
 import { Defaults } from "blcc-format/Defaults";
 import { type Alternative, DollarMethod, FuelType, type ID } from "blcc-format/Format";
 import type { EscalationRateResponse } from "blcc-format/schema";

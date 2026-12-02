@@ -1,4 +1,4 @@
-import type { Measures } from "@lrd/e3-sdk";
+import type { Measures } from "@eldst/e3-sdk";
 import { bb, type Chart } from "billboard.js";
 import { FuelType } from "blcc-format/Format";
 import { Strings } from "constants/Strings";
@@ -15,7 +15,7 @@ type ShareOfEnergyUseGraphProps = {
 };
 
 export default function ShareOfEnergyUse({ measure, offscreen = false }: ShareOfEnergyUseGraphProps) {
-    const graphId = offscreen ? `${OFFSCREEN_GRAPH_ID_TEMPLATE}-${measure?.altId}` : GRAPH_ID;
+    const graphId = offscreen ? `${OFFSCREEN_GRAPH_ID_TEMPLATE}-${measure?.alxtId}` : GRAPH_ID;
     const usageExists = measure.quantitySum.Energy !== undefined && measure.quantitySum.Energy > 0;
 
     const [chart, setChart] = useState<Chart>();
