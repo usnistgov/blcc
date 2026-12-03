@@ -14,9 +14,9 @@ importers:
       '@effect/platform-browser':
         specifier: ^0.51.2
         version: 0.51.2(@effect/platform@0.72.2(effect@3.12.9))(effect@3.12.9)
-      '@lrd/e3-sdk':
-        specifier: ^1.0.17
-        version: 1.0.17
+      '@eldst/e3-sdk':
+        specifier: ^1.1.0
+        version: 1.1.0
       '@mdi/js':
         specifier: ^7.4.47
         version: 7.4.47
@@ -389,6 +389,9 @@ packages:
     peerDependencies:
       effect: ^3.12.2
 
+  '@eldst/e3-sdk@1.1.0':
+    resolution: {integrity: sha1-ov8HVrpgFkOl8ND8UyoR5t0Mi8w=, tarball: https://gitlab.nist.gov/gitlab/api/v4/projects/11735/packages/npm/@eldst/e3-sdk/-/@eldst/e3-sdk-1.1.0.tgz}
+
   '@emotion/hash@0.8.0':
     resolution: {integrity: sha512-kBJtf7PH6aWwZ6fka3zQ0p6SBYzx4fl1LoZXE2RrnYST9Xljm7WfKJrU4g/Xr3Beg72MLrp1AWNUmuYJTL7Cow==}
 
@@ -566,9 +569,6 @@ packages:
 
   '@jridgewell/trace-mapping@0.3.25':
     resolution: {integrity: sha512-vNk6aEwybGtawWmy/PzwnGDOjCkLWSD2wqvjGGAgOAwCGWySYXfYoxt00IJkTF+8Lb57DwOb3Aa0o9CApepiYQ==}
-
-  '@lrd/e3-sdk@1.0.17':
-    resolution: {integrity: sha1-zc/iMC3jd/bOUnEsCKAHOuysIH0=, tarball: https://gitlab.nist.gov/gitlab/api/v4/projects/8142/packages/npm/@lrd/e3-sdk/-/@lrd/e3-sdk-1.0.17.tgz}
 
   '@mdi/js@7.4.47':
     resolution: {integrity: sha512-KPnNOtm5i2pMabqZxpUz7iQf+mfrYZyKCZ8QNz85czgEt7cuHcGorWfdzUMWYA0SD+a6Hn4FmJ+YhzzzjkTZrQ==}
@@ -3410,6 +3410,8 @@ snapshots:
       find-my-way-ts: 0.1.6
       multipasta: 0.2.7
 
+  '@eldst/e3-sdk@1.1.0': {}
+
   '@emotion/hash@0.8.0': {}
 
   '@emotion/unitless@0.7.5': {}
@@ -3514,8 +3516,6 @@ snapshots:
     dependencies:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.5.0
-
-  '@lrd/e3-sdk@1.0.17': {}
 
   '@mdi/js@7.4.47': {}
 

@@ -1,4 +1,4 @@
-import type { Required, Measures } from "@lrd/e3-sdk";
+import type { Required, Measures } from "@eldst/e3-sdk";
 import { mdiFormatListGroup, mdiFormatListText, mdiListBoxOutline, mdiTextBoxEditOutline } from "@mdi/js";
 import { Subscribe } from "@react-rxjs/core";
 import ShareOfEnergyUse from "components/graphs/alternative-results/ShareOfEnergyUse";

@@ -1,4 +1,4 @@
-import type { Output, RequestBuilder } from "@lrd/e3-sdk";
+import type { Output, RequestBuilder } from "@eldst/e3-sdk";
 import type { Case } from "blcc-format/Format";
 import {
     decodeDiscountRatesResponse,

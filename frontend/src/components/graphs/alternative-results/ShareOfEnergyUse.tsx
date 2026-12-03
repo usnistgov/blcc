@@ -1,4 +1,4 @@
-import type { Measures } from "@lrd/e3-sdk";
+import type { Measures } from "@eldst/e3-sdk";
 import { bb, type Chart } from "billboard.js";
 import { FuelType } from "blcc-format/Format";
 import { Strings } from "constants/Strings";

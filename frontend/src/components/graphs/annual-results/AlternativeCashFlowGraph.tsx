@@ -1,4 +1,4 @@
-import type { Optional } from "@lrd/e3-sdk";
+import type { Optional } from "@eldst/e3-sdk";
 import { type Chart, bb } from "billboard.js";
 import { Strings } from "constants/Strings";
 import { ResultModel } from "model/ResultModel";

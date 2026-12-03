@@ -1,4 +1,4 @@
-import type { Measures } from "@lrd/e3-sdk";
+import type { Measures } from "@eldst/e3-sdk";
 import { type Chart, bb } from "billboard.js";
 import { Strings } from "constants/Strings";
 import { useLayoutEffect, useState } from "react";

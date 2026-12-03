@@ -1,7 +1,7 @@
 import { type Chart, bb } from "billboard.js";
 import { useEffect, useLayoutEffect, useState } from "react";
 import { dollarFormatter } from "util/Util";
-import type { Required } from "@lrd/e3-sdk";
+import type { Required } from "@eldst/e3-sdk";
 import { Strings } from "constants/Strings";
 
 const GRAPH_ID = "npv-cash-flow-chart";
