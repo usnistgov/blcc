@@ -12,19 +12,20 @@ codegen-units = 1
 panic = "abort"
 
 [dependencies]
-actix-web = { version = "4.11.0", features = ["rustls"] }
-actix-files = "0.6.6"
-actix-cors = "0.7.1"
-env_logger = "0.11.8"
-log = "0.4.27"
-diesel = { version = "2.2.12", features = ["postgres", "r2d2"] }
-diesel_migrations = "2.2.0"
+actix-web = { version = "4.21.0", features = ["rustls"] }
+actix-files = "0.7.6"
+actix-cors = "0.7.2"
+env_logger = "0.11.12"
+log = "0.4.35"
+diesel = { version = "2.4.1", features = ["postgres", "r2d2"] }
+diesel_migrations = "2.4.0"
 dotenvy = "0.15.7"
-serde = { version = "1.0.219", features = ["derive"] }
+serde = { version = "1.0.229", features = ["derive"] }
 r2d2 = "0.8.10"
-reqwest = { version = "0.12.23", default-features = false, features = ["rustls-tls", "charset", "rustls-tls-native-roots"] }
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "charset"] }
 
 # Required to make Diesel happy with static linking
-pq-sys = { version = "0.7.2", features = ["bundled"] }
-openssl-sys = { version = "0.9.109", features = ["vendored"] }
-mime = "0.3.17"
+# OpenSSL will need to compile from scratch on Windows - wait 5-10 minutes. Will not show progress bar
+pq-sys = { version = "0.7.10", features = ["bundled"] }
+openssl-sys = { version = "0.9.118", features = ["vendored"] }
+mime = "0.3.18"

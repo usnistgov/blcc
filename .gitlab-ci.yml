@@ -11,7 +11,7 @@ stages:
   - deploy
 
 backend-build:
-  image: clux/muslrust:1.85.0-nightly
+  image: clux/muslrust:1.100.1-stable
   stage: build
   script:
     - cd backend
