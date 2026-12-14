@@ -433,6 +433,7 @@ async fn get_release_years(data: Data<AppData>) -> impl Responder {
     let query: RegionCaseResult = energy_prices
         .group_by(release_year)
         .select((release_year, max(year), min(year)))
+        .order(release_year.desc())
         .load(&mut db);
 
     match query {
