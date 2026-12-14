@@ -254,7 +254,6 @@ export const RateOfChangeUnits = ({ cost, year }: Props) => {
 };
 
 export const EscalationRates = ({ cost, year, project }: Props & { project: Project }) => {
-    console.log(cost.escalation);
     const isArray = Array.isArray(cost?.escalation);
     return (
         <>

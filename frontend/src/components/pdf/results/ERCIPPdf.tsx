@@ -128,7 +128,6 @@ function InvestmentCosts({ alternative, costs }: { alternative: Alternative; cos
 
 function EnergyAndWaterSavings({ ercip }: { ercip: ERCIPData }) {
     const energyCosts = ercip.costs.filter((cost) => cost.type === CostTypes.ENERGY);
-    console.log(energyCosts);
 
     const cols = [
         { name: "Energy Source Name", key: "name" },
