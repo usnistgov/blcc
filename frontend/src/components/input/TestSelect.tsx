@@ -25,8 +25,6 @@ export function TestSelect<T extends Key | { value: Key; label: Key, disabled: b
     error?: () => ZodError | undefined;
     info?: ReactNode;
 } & Omit<SelectProps, "value" | "options">) {
-    console.log(options);
-
     if (optionGetter === undefined && options === undefined)
         throw new Error("TestSelect requires either an options getter or an array of options");
 
