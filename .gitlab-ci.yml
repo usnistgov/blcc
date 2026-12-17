@@ -1,6 +1,5 @@
 variables:
   POSTGRES_USER: admin
-  POSTGRES_PASSWORD: "MvEWFlPGNaEQ8UgcvBpTqk5b3msqM9Fj"
   POSTGRES_DB: BLCC
   CARGO_HOME: ${CI_PROJECT_DIR}/.cargo
 
@@ -81,7 +80,7 @@ frontend-build:
 #     - pnpm config set //gitlab.nist.gov/gitlab/api/v4/projects/$E3_SDK_PROJECT_ID/packages/npm/:_authToken="$E3_SDK_PROJECT_TOKEN"
 #     - pnpm config list
 #     - cd ../backend
-#     - echo "DATABASE_URL=postgres://admin:MvEWFlPGNaEQ8UgcvBpTqk5b3msqM9Fj@postgres/BLCC" >> .env
+#     - echo "DATABASE_URL=postgres://admin:$POSTGRES_PASSWORD@postgres/BLCC" >> .env
 #     - echo "ALLOWED_ORIGIN=http://localhost:8080" >> .env
 #     - echo "E3_URL=https://e3test.el.nist.gov/api/v2/analysis" >> .env
 #     - echo "E3_API_KEY=$E3_API_KEY" >> .env
